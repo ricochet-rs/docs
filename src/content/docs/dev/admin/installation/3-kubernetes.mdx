@@ -220,6 +220,15 @@ Ricochet scales app deployments using the settings in each content item's `_rico
 - `max_connection_age` sets the maximum connection lifetime.
 - `inactive_timeout` sets how long an idle replica remains active.
 
+## Resource limits
+
+Ricochet refuses app CPU and memory settings that the namespace's `LimitRange` or `ResourceQuota` would reject, and names the limit in the error.
+It compares each container with the `LimitRange` maximums, and `min_instances` replicas with the quota totals.
+The chart's Role grants the `get` and `list` access to both that the check needs.
+With custom `rbac.rules` that leave it out, Ricochet saves settings without the check.
+
+When Kubernetes still refuses an app's new pods, the app's **Overview** shows the reason while the previous pods keep serving.
+
 ## Custom deployment configuration
 
 Administrators can allow content owners to extend the Kubernetes deployment specification for an individual app.

@@ -37,6 +37,21 @@ and the following optional settings (depending on the content type):
 - `serve`
 - `static`
 
+## Change settings after deploying
+
+ricochet applies the settings in `_ricochet.toml` on the first deployment only.
+A redeploy replaces your code and keeps the settings ricochet already stores, and the CLI warns you when your file differs from them.
+Apply the changed settings with your next deploy, or on their own:
+
+```sh
+# deploy and apply changed settings
+ricochet deploy --update-settings
+# apply changed settings without deploying
+ricochet app settings update -f
+```
+
+For a task, use `ricochet task settings update -f`.
+
 ## `content` settings
 
 The `[content]` section of the `_ricochet.toml` is required.

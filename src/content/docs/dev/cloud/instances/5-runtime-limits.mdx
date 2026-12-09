@@ -29,6 +29,7 @@ Use hyphens instead, as in `X-Api-Key`.
 
 Ricochet stops and restarts an app that uses more memory than its limit.
 Raise **Memory Limit** under **Scaling Configuration** in the app's settings, up to the size of your Compute Pool.
+Ricochet refuses CPU and memory settings above your organization's limits when you save them, and the error names the limit.
 
 Your app gets 4 GB of temporary disk for files it writes outside its own directory, such as in `/tmp`.
 Ricochet stops an app that fills it and restarts the app without those files.

@@ -5,8 +5,15 @@ description: Add sign-in and sign-out links to your app so viewers sign in with 
 
 import { Tabs, TabItem } from "@astrojs/starlight/components";
 
-Add sign-in and sign-out links to your app so viewers can sign in to ricochet without leaving it.
-Build both links from the environment variables ricochet sets for your app:
+As an app developer, you can build a complete authentication workflow using the identity provider configured with ricochet without exposing ricochet's UI.
+
+To do so you will need to:
+
+1. Make your application's visibility **External** if users should be able to view it while signed out. With **Internal**, users must sign in to view the app.
+2. Detect if a user is signed in or not.
+3. Trigger user sign in with the integrated `/signin` and `/logout` routes.
+
+First, construct the URLs from provided environment variables:
 
 <Tabs syncKey="lang">
 <TabItem label="R">
@@ -58,12 +65,11 @@ sign_out_url = f"{ricochet_url}/logout?next={next_path}"
 </TabItem>
 </Tabs>
 
-Put each URL behind a link or button in your app.
+## Provided environment variables and routes
 
-| Link     | URL                                                 |
-| -------- | --------------------------------------------------- |
-| Sign in  | `{RICOCHET_URL}/app/{slug}/signin?next=/app/{slug}` |
-| Sign out | `{RICOCHET_URL}/logout?next=/app/{slug}`            |
+Your application should create buttons to each link within your app.
+To assist, ricochet sets the below environment variables when your application starts.
+If you change your app's slug, you should restart your workers to ensure the environment variable is up to date.
 
 | Variable                | Value                                    |
 | ----------------------- | ---------------------------------------- |
@@ -71,9 +77,21 @@ Put each URL behind a link or button in your app.
 | `RICOCHET_CONTENT_SLUG` | Your app's slug                          |
 | `RICOCHET_CONTENT_ID`   | Your app's ID, for an app without a slug |
 
-Ricochet sets these variables when your app starts, so restart your app after you change its slug.
+| Link     | URL                                                 |
+| -------- | --------------------------------------------------- |
+| Sign in  | `{RICOCHET_URL}/app/{slug}/signin?next=/app/{slug}` |
+| Sign out | `{RICOCHET_URL}/logout?next=/app/{slug}`            |
 
-## How sign-in works
+Each route provides a query parameter `?next=` which can be used to determine where to navigate to after the sign in or logout flow has been completed.
+
+## Signing in
+
+To detect if a user is already signed into ricochet, check the `X-Ricochet-User` header (refer to [Detecting the Current User](/dev/user/content-items/4-detecting-current-user/)).
+If that header is not present, then the user needs to be signed in.
+
+Each app has a reserved `{RICOCHET_URL}/app/{slug}/signin?next=` route that can be used to authenticate users.
+
+Your app should conditionally expose a button based on the presence of that header.
 
 <svg viewBox="0 0 560 280" width="100%" role="img" aria-label="Sign-in flow between your app, ricochet, and your identity provider" style={{ maxWidth: "40rem" }}>
   <g fill="none" stroke="currentColor" stroke-opacity="0.4" stroke-dasharray="4 4">
@@ -111,16 +129,17 @@ Ricochet sets these variables when your app starts, so restart your app after yo
   </g>
 </svg>
 
-1. The viewer selects your sign-in link, and ricochet shows a **Sign in required** page.
+1. The viewer clicks your sign-in link and ricochet starts the login process.
 2. The viewer selects **Sign in to continue** and signs in with your identity provider.
 3. Your identity provider confirms the viewer to ricochet.
-4. Ricochet sends the viewer to the `next` path, and your app now [detects the signed-in user](/dev/user/content-items/4-detecting-current-user/).
+4. Ricochet sends the viewer to the `next` path.
 
-A viewer who is already signed in skips steps 2 and 3.
-Set `next` to a path on your ricochet server, such as `/app/{slug}`.
-Without `next`, ricochet sends the viewer back to your app.
+After completing the sign in flow, your users will be redirected to your application.
+Once signed in, their `X-Ricochet-User` header will be populated and you can decode the provided JWT.
 
-## How sign-out works
+## Logging out
+
+To sign a user out, use the `/logout` URL route.
 
 <svg viewBox="0 0 560 230" width="100%" role="img" aria-label="Sign-out flow: ricochet ends its session while your identity provider keeps its own" style={{ maxWidth: "40rem" }}>
   <g fill="none" stroke="currentColor" stroke-opacity="0.4" stroke-dasharray="4 4">

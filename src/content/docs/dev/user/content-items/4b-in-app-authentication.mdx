@@ -1,25 +1,12 @@
 ---
 title: In-App Authentication
+description: Add sign-in and sign-out links to your app so viewers sign in with your identity provider without leaving it.
 ---
 
 import { Tabs, TabItem } from "@astrojs/starlight/components";
 
-Because ricochet uses your own identity provider, it can be integrated within your own applications.
-This page documents how to login and logout of the identity provider from an app.
-To understand how to detect the signed in user see [Detecting the Current User](/dev/user/content-items/4-detecting-current-user/).
-
-## Handling Sign-in
-
-Ricochet reserves the `/signin` path for each application to be used to integrate with your identity provider.
-The `/signin` path provides an optional `?next=` query parameter which defines where to navigate after a successful sign in.
-
-To login, create a button in your app that navigates to the `/signin` url of your ricochet instance.
-Set the url to `{RICOCHET_URL}/app/{slug}/signin?next=/app/{slug}`.
-
-Use the `RICOCHET_CONTENT_SLUG` environment variable for `{slug}`.
-If your app has no slug, use `RICOCHET_CONTENT_ID` instead.
-Ricochet sets these variables when your app starts, so restart your app after you change its slug.
-Additionally, the `RICOCHET_URL` environment variable can be used for a complete authentication flow inside of your own apps.
+Add sign-in and sign-out links to your app so viewers can sign in to ricochet without leaving it.
+Build both links from the environment variables ricochet sets for your app:
 
 <Tabs syncKey="lang">
 <TabItem label="R">
@@ -71,14 +58,110 @@ sign_out_url = f"{ricochet_url}/logout?next={next_path}"
 </TabItem>
 </Tabs>
 
-## Handling Logout
+Put each URL behind a link or button in your app.
 
-Additionally, the `/logout` path can be used to sign users out as well.
+| Link     | URL                                                 |
+| -------- | --------------------------------------------------- |
+| Sign in  | `{RICOCHET_URL}/app/{slug}/signin?next=/app/{slug}` |
+| Sign out | `{RICOCHET_URL}/logout?next=/app/{slug}`            |
 
-`{RICOCHET_URL}/logout?next=<path>`
+| Variable                | Value                                    |
+| ----------------------- | ---------------------------------------- |
+| `RICOCHET_URL`          | The address of your ricochet server      |
+| `RICOCHET_CONTENT_SLUG` | Your app's slug                          |
+| `RICOCHET_CONTENT_ID`   | Your app's ID, for an app without a slug |
 
-Ricochet ends the session and redirects to `next`, or to the home page without one.
-Ricochet signs people out only from links on your ricochet server, and never signs them out of your identity provider.
+Ricochet sets these variables when your app starts, so restart your app after you change its slug.
+
+## How sign-in works
+
+<svg viewBox="0 0 560 280" width="100%" role="img" aria-label="Sign-in flow between your app, ricochet, and your identity provider" style={{ maxWidth: "40rem" }}>
+  <g fill="none" stroke="currentColor" stroke-opacity="0.4" stroke-dasharray="4 4">
+    <line x1="90" y1="50" x2="90" y2="270" />
+    <line x1="280" y1="50" x2="280" y2="270" />
+    <line x1="470" y1="50" x2="470" y2="270" />
+  </g>
+  <g stroke="currentColor" style={{ fill: "var(--sl-color-bg)" }}>
+    <rect x="15" y="10" width="150" height="40" rx="6" />
+    <rect x="205" y="10" width="150" height="40" rx="6" />
+    <rect x="395" y="10" width="150" height="40" rx="6" />
+  </g>
+  <g fill="currentColor" text-anchor="middle" font-size="16" font-weight="600">
+    <text x="90" y="35">Your app</text>
+    <text x="280" y="35">ricochet</text>
+    <text x="470" y="35">Identity provider</text>
+  </g>
+  <g stroke="currentColor" stroke-width="1.5">
+    <line x1="90" y1="95" x2="272" y2="95" />
+    <line x1="280" y1="145" x2="462" y2="145" />
+    <line x1="288" y1="195" x2="470" y2="195" />
+    <line x1="98" y1="245" x2="280" y2="245" />
+  </g>
+  <g fill="currentColor">
+    <polygon points="280,95 270,90 270,100" />
+    <polygon points="470,145 460,140 460,150" />
+    <polygon points="280,195 290,190 290,200" />
+    <polygon points="90,245 100,240 100,250" />
+  </g>
+  <g fill="currentColor" text-anchor="middle" font-size="15">
+    <text x="185" y="85"><tspan font-weight="700">1</tspan> Opens sign-in link</text>
+    <text x="375" y="135"><tspan font-weight="700">2</tspan> Signs in</text>
+    <text x="375" y="185"><tspan font-weight="700">3</tspan> Confirms viewer</text>
+    <text x="185" y="235"><tspan font-weight="700">4</tspan> Returns signed in</text>
+  </g>
+</svg>
+
+1. The viewer selects your sign-in link, and ricochet shows a **Sign in required** page.
+2. The viewer selects **Sign in to continue** and signs in with your identity provider.
+3. Your identity provider confirms the viewer to ricochet.
+4. Ricochet sends the viewer to the `next` path, and your app now [detects the signed-in user](/dev/user/content-items/4-detecting-current-user/).
+
+A viewer who is already signed in skips steps 2 and 3.
+Set `next` to a path on your ricochet server, such as `/app/{slug}`.
+Without `next`, ricochet sends the viewer back to your app.
+
+## How sign-out works
+
+<svg viewBox="0 0 560 230" width="100%" role="img" aria-label="Sign-out flow: ricochet ends its session while your identity provider keeps its own" style={{ maxWidth: "40rem" }}>
+  <g fill="none" stroke="currentColor" stroke-opacity="0.4" stroke-dasharray="4 4">
+    <line x1="90" y1="50" x2="90" y2="220" />
+    <line x1="280" y1="50" x2="280" y2="220" />
+    <line x1="470" y1="50" x2="470" y2="220" />
+  </g>
+  <g stroke="currentColor" style={{ fill: "var(--sl-color-bg)" }}>
+    <rect x="15" y="10" width="150" height="40" rx="6" />
+    <rect x="205" y="10" width="150" height="40" rx="6" />
+    <rect x="395" y="10" width="150" height="40" rx="6" />
+    <rect x="215" y="120" width="130" height="34" rx="6" />
+    <rect x="405" y="120" width="130" height="34" rx="6" stroke-dasharray="4 4" />
+  </g>
+  <g fill="currentColor" text-anchor="middle" font-size="16" font-weight="600">
+    <text x="90" y="35">Your app</text>
+    <text x="280" y="35">ricochet</text>
+    <text x="470" y="35">Identity provider</text>
+  </g>
+  <g stroke="currentColor" stroke-width="1.5">
+    <line x1="90" y1="95" x2="272" y2="95" />
+    <line x1="98" y1="195" x2="280" y2="195" />
+  </g>
+  <g fill="currentColor">
+    <polygon points="280,95 270,90 270,100" />
+    <polygon points="90,195 100,190 100,200" />
+  </g>
+  <g fill="currentColor" text-anchor="middle" font-size="15">
+    <text x="185" y="85"><tspan font-weight="700">1</tspan> Opens sign-out link</text>
+    <text x="280" y="142"><tspan font-weight="700">2</tspan> Ends session</text>
+    <text x="470" y="142">Still signed in</text>
+    <text x="185" y="185"><tspan font-weight="700">3</tspan> Returns</text>
+  </g>
+</svg>
+
+1. The viewer selects your sign-out link.
+2. Ricochet ends the viewer's ricochet session.
+3. Ricochet sends the viewer to the `next` path, or to the ricochet home page without one.
+
+Your identity provider keeps its own session, so ricochet never signs viewers out of it.
+Ricochet signs viewers out only from links on pages your ricochet server serves.
 
 Have questions?
 [Start a discussion](https://github.com/orgs/ricochet-rs/discussions/new/choose) on GitHub.

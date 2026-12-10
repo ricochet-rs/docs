@@ -17,8 +17,10 @@ template: splash
 - Item pages explain why an item can't be changed when your license no longer covers it.
 - Apps can sign people out of Ricochet by sending them to `/logout?next=` followed by a path to return to.
 - Apps and tasks with a slug receive it in the `RICOCHET_CONTENT_SLUG` environment variable.
-- Changing an app's slug restarts the app so it uses the new slug. Saving a slug or entrypoint without changing it no longer restarts the app.
-- On Kubernetes, Ricochet refuses app CPU and memory settings that the namespace's limits or quotas would reject. The app's **Overview** shows when Kubernetes refuses a rollout.
+- Changing an app's slug restarts the app so it uses the new slug.
+  Saving a slug or entrypoint without changing it no longer restarts the app.
+- On Kubernetes, Ricochet refuses app CPU and memory settings that the namespace's limits or quotas would reject.
+  The app's **Overview** shows when Kubernetes refuses a rollout.
 
 ### Enhancements
 
@@ -37,4 +39,5 @@ template: splash
 - Deployments and app starts no longer fail occasionally with a timeout while Ricochet creates the container.
 - One R deployment no longer makes every later R deployment fail until the server restarts.
 - Python deployments on Kubernetes clusters with both `amd64` and `arm64` nodes no longer fail to lock the shared `uv` cache.
-- Users who sign in through OIDC providers such as Microsoft Entra can save Git credentials on Postgres. `ricochet db copy` from SQLite to Postgres no longer stops on their credentials.
+- Users who sign in through OIDC providers such as Microsoft Entra can save Git credentials on Postgres.
+  `ricochet db copy` from SQLite to Postgres no longer stops on their credentials.

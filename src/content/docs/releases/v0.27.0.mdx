@@ -1,0 +1,46 @@
+---
+title: v0.27.0
+description: Release notes for Ricochet v0.27.0.
+slug: releases/v0.27.0
+tableOfContents: false
+template: splash
+---
+
+**Released: December 10, 2026**
+
+### Features
+
+- Explore shows ways to deploy your first item when nothing is listed yet, matched to whether you are signed in and to your role.
+- Admins can post announcements at the top of every page under **Server Settings** > **Announcements**, with a type, an optional button, and an optional start and end time.
+- A banner tells each user which version Ricochet was upgraded to and links to the release notes until they dismiss it.
+- Apps and private tasks beyond the community edition keep running when a license lapses, and Ricochet refuses changes to them until a license covers them again.
+- Item pages explain why an item can't be changed when your license no longer covers it, and disable the controls Ricochet would refuse.
+- Apps can sign people out of Ricochet by sending them to `/logout?next=` followed by a path to return to.
+- Apps and tasks with a slug receive it in the `RICOCHET_CONTENT_SLUG` environment variable.
+- Changing an app's slug restarts the app so it uses the new slug, and saving a slug or entrypoint without changing it no longer restarts the app.
+- On Kubernetes, Ricochet refuses app CPU and memory settings that the namespace's limits or quotas would reject, and the app's **Overview** shows when Kubernetes refuses a rollout.
+
+### Enhancements
+
+- Arrows appear at either end of an item's tabs when they don't fit on screen, and the selected tab scrolls into view.
+- The audit log records which item settings you change through the API, such as the name, summary, or execution environment.
+- Ricochet deletes failed deployments first when an item exceeds `max_deployments`, so a run of failures no longer removes deployments that worked.
+
+### Security
+
+- Expired API keys can no longer call private apps and APIs, and refused scripts get a 401 or 403 JSON error.
+
+### Fixes
+
+#### Server
+
+- Deployments and app starts no longer fail now and then with a timeout while Ricochet creates the container.
+- One R deployment no longer makes every later R deployment fail until the server restarts.
+- Python deployments on Kubernetes clusters with both amd64 and arm64 nodes no longer fail to lock the shared uv cache.
+- Users who sign in through OIDC providers such as Microsoft Entra can save Git credentials on Postgres, and `ricochet db copy` to Postgres no longer stops on their credentials.
+- The license portal lists each installation under its address instead of as an unnamed machine.
+
+#### UI
+
+- The sign-in panel keeps its height, and a failed sign-in shows its message in a notification.
+- The **Files** tab describes `persistent/` as available to all deployments and instances.

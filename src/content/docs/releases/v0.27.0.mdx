@@ -10,34 +10,28 @@ template: splash
 
 ### Features
 
-- The Explore view shows ways to deploy your first item when nothing is listed yet, matched to whether you are signed in and to your role.
+- The Explore page now provides guidance on how to deploy when there is nothing yet listed.
 - Admins can post announcements at the top of every page under **Server Settings** > **Announcements**, with a type, an optional button, and an optional start and end time.
-- A banner tells each user which version Ricochet was upgraded to and links to the release notes until they dismiss it.
-- Apps and private tasks beyond the community edition keep running when a license lapses, and Ricochet refuses changes to them until a license covers them again.
-- Item pages explain why an item can't be changed when your license no longer covers it.
-- Apps can sign people out of Ricochet by sending them to `/logout?next=` followed by a path to return to.
-- Apps and tasks with a slug receive it in the `RICOCHET_CONTENT_SLUG` environment variable.
-- Changing an app's slug restarts the app so it uses the new slug.
-  Saving a slug or entrypoint without changing it no longer restarts the app.
-- On Kubernetes, Ricochet refuses app CPU and memory settings that the namespace's limits or quotas would reject.
-  The app's **Overview** shows when Kubernetes refuses a rollout.
+- Upon a version upgrade, ricochet now displays a banner with a link to the release notes.
+- Expired licenses are now enforced on private apps and tasks.
+- A new `/logout?next=` route was added enabling applications to sign people out without having to expose the ricochet UI.
+- A new environment variable `RICOCHET_CONTENT_SLUG` is injected when a `slug` is set on the content item.
+- A change to the `slug` restarts all workers ensuring that the `RICOCHET_CONTENT_SLUG` is up to date at all times.
 
 ### Enhancements
 
-- Arrows appear at either end of an item's tabs when they don't fit on screen.
-- The audit log records which item settings you change through the API, such as the name, summary, or execution environment.
-- Ricochet deletes failed deployments first when an item exceeds `max_deployments`, so a run of failures no longer removes deployments that worked.
+- Improved mobile tab layout.
+- Changes to an item's settings via API are now recorded.
+- Failed deployments are prioritized for deletion when an item exceeds `max_deployments`.
+- On multi-arch Kubernetes clusters Python deployments now create an `arm64` and `amd64` caches for `uv`.
 
 ### Security
 
-- Expired API keys can no longer call private apps and APIs, and refused scripts get a 401 or 403 JSON error.
+- Fixed a bug where API keys expiry was not enforced on private apps and APIs.
 
 ### Fixes
 
-#### Server
-
-- Deployments and app starts no longer fail occasionally with a timeout while Ricochet creates the container.
-- One R deployment no longer makes every later R deployment fail until the server restarts.
-- Python deployments on Kubernetes clusters with both `amd64` and `arm64` nodes no longer fail to lock the shared `uv` cache.
-- Users who sign in through OIDC providers such as Microsoft Entra can save Git credentials on Postgres.
-  `ricochet db copy` from SQLite to Postgres no longer stops on their credentials.
+- Saving a slug or entrypoint without changing it no longer restarts the app.
+- On Kubernetes, Ricochet refuses app CPU and memory settings that the namespace's limits or quotas would reject.
+- Fixed a bug where timeouts could make container creation fail.
+- Fixed a bug where Git credentials were not able to be saved on postgres.

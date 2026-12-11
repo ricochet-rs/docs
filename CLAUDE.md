@@ -50,8 +50,8 @@ It uses Astro starlight.
 - Never use `–` or `;` in prost.
 - Whenever possible put actionable code chunks at the top of a documentation page so that it can be action oriented
 - Never stack two or more callouts in a row
-- Be ruthlessly concise
-- Never use middle voice such as "the app deploys" or "the file saves", and name who acts instead: "ricochet deploys your app"
+- Be concise, but keep the words that connect one sentence to the next
+- Never use middle voice such as "the app deploys" or "the file saves", and make the reader the subject where you can: "you deploy your app"
 - Ensure that pages are organized linearly and logically
 - Always order languages R, Julia, Python in tabs, lists, and prose
 - Write every code example in R, Julia, and Python, and never propose dropping a language

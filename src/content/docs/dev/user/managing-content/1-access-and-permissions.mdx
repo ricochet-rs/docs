@@ -33,6 +33,23 @@ Each collaborator has a specific role:
 | Manage collaborators  |  ✅   |  ✅   |   ❌   |     ❌      |    ❌    |
 | Delete item           |  ✅   |  ✅   |   ❌   |     ❌      |    ❌    |
 
+## Calling Items From Scripts
+
+Scripts and other servers call a private or internal API with an API key instead of a browser sign-in.
+
+<Steps>
+1. Open **Credentials** in the sidebar and create an API key with **Call apps and APIs**.
+   Consumers can create these keys too.
+
+2. Send the key in the `Authorization` header:
+
+   ```bash
+   curl -H "Authorization: Key rico_xxxxx" https://ricochet.example.com/app/my-api/predict
+   ```
+</Steps>
+
+ricochet answers `401` when the key is missing, expired, or can't call apps, and `403` when you don't have access to the item.
+
 ## Setting Access and Permissions
 
 <Steps>

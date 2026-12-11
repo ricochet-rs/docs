@@ -36,17 +36,14 @@ Each collaborator has a specific role:
 ## Calling Items From Scripts
 
 Scripts and other servers call a private or internal API with an API key instead of a browser sign-in.
+Create the key under **Credentials** with **Call apps and APIs** checked.
+Consumers can create these keys too.
 
-<Steps>
-1. Open **Credentials** in the sidebar and create an API key with **Call apps and APIs**.
-   Consumers can create these keys too.
+Send the key in the `Authorization` header:
 
-2. Send the key in the `Authorization` header:
-
-   ```bash
-   curl -H "Authorization: Key rico_xxxxx" https://ricochet.example.com/app/my-api/predict
-   ```
-</Steps>
+```bash
+curl -H "Authorization: Key rico_xxxxx" https://ricochet.example.com/app/my-api/predict
+```
 
 ricochet answers `401` when the key is missing, expired, or can't call apps, and `403` when you don't have access to the item.
 

@@ -61,6 +61,7 @@ It uses Astro starlight.
 
 `just fmt` applies semantic line breaks to `src/content/docs/**/*.mdx`, but `.prettierignore` excludes `**/*.mdx` from prettier.
 Align Markdown tables in `.mdx` pages by hand, since no formatter or lint hook reformats them.
+Draw diagrams in ` ```mermaid ` blocks rather than inline SVG, since `src/components/Mermaid.astro` renders them in the browser and follows the theme toggle.
 
 ## Readability
 

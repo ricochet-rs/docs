@@ -24,18 +24,17 @@ Restart Ricochet to apply a change.
 
 ## Outbound Proxy
 
-Send Ricochet's outbound HTTP traffic through a forward proxy:
+To send Ricochet's outbound HTTP traffic through a forward proxy, set these variables in Ricochet's environment:
 
-```toml
-[network.proxy]
-url = "http://proxy.internal:3128"
-no_proxy = ["localhost", "127.0.0.1", ".internal"]
+```sh
+HTTPS_PROXY=http://proxy.internal:3128
+HTTP_PROXY=http://proxy.internal:3128
+NO_PROXY=localhost,127.0.0.1,.internal
 ```
 
-| Field      | Description                                                                          |
-| ---------- | ------------------------------------------------------------------------------------ |
-| `url`      | Proxy URL starting with `http` or `https`. It can hold a user name and password.     |
-| `no_proxy` | Hosts Ricochet reaches directly, such as `example.com`, `.internal` or `10.0.0.0/8`. |
+Start the proxy URL with `http` or `https`, because Git can't connect through a SOCKS proxy.
+The URL can hold a user name and password.
+List the hosts Ricochet reaches directly in `NO_PROXY`, such as `example.com`, `.internal` or `10.0.0.0/8`.
 
 Ricochet sends these through the proxy:
 
@@ -45,16 +44,11 @@ Ricochet sends these through the proxy:
 - License checks
 - Package installs and outbound requests from your deployed content
 
-Your content gets the proxy as `HTTP_PROXY`, `HTTPS_PROXY`, `ALL_PROXY` and `NO_PROXY`, in upper and lower case.
+Your content gets Ricochet's `HTTP_PROXY`, `HTTPS_PROXY`, `ALL_PROXY` and `NO_PROXY` variables, in upper and lower case.
 To give one item a different proxy, set any of these variables on that item.
 Ricochet then passes none of its own.
-
-Ricochet already uses the proxy in its own `HTTPS_PROXY` and `NO_PROXY` variables.
-Set `[network.proxy]` so your content gets the same proxy.
 
 :::note
 Ricochet reaches the OpenTelemetry collector and the mail server directly.
 It also fetches the client documents of MCP clients directly, so it can block private addresses.
 :::
-
-Set the fields with environment variables, such as `RICOCHET_NETWORK__PROXY__URL` and `RICOCHET_NETWORK__PROXY__NO_PROXY="localhost,.internal"`.

@@ -24,7 +24,17 @@ Restart Ricochet to apply a change.
 
 ## Outbound Proxy
 
-To send Ricochet's outbound HTTP traffic through a forward proxy, set these variables in Ricochet's environment:
+Ricochet can send outbound traffic through a forward proxy.
+The following environment variables can be configured for use by ricochet:
+
+- `HTTP_PROXY` or `http_proxy`
+- `HTTPS_PROXY` or `https_proxy`
+- `ALL_PROXY` or `all_proxy`
+- `NO_PROXY` or `no_proxy`
+
+The environment variables are read at runtime and forwarded to all internal requests as well as exposed as environment variables in deployed content items.
+
+Replace the sample values below with your proxy's address and your own hosts:
 
 ```sh
 HTTPS_PROXY=http://proxy.internal:3128
@@ -34,7 +44,7 @@ NO_PROXY=localhost,127.0.0.1,.internal
 
 Start the proxy URL with `http` or `https`, because Git can't connect through a SOCKS proxy.
 The URL can hold a user name and password.
-List the hosts Ricochet reaches directly in `NO_PROXY`, such as `example.com`, `.internal` or `10.0.0.0/8`.
+List the hosts ricochet reaches directly in `NO_PROXY`, such as `example.com`, `.internal` or `10.0.0.0/8`.
 
 Ricochet sends these through the proxy:
 
@@ -46,7 +56,7 @@ Ricochet sends these through the proxy:
 
 Ricochet passes your proxy variables to your content under the same names, and replaces any proxy variables you set on an item.
 Set each variable in upper and lower case, such as `HTTPS_PROXY` and `https_proxy`, if your developers use tools that read only one case.
-You can give an item its own proxy only when Ricochet has no proxy variables set.
+You can give an item its own proxy only when ricochet has no proxy variables set.
 
 Anyone who deploys content can still write code that ignores these variables and connects to the internet directly.
 To require the proxy, block direct outbound traffic at the network, such as with a firewall rule or a Kubernetes `NetworkPolicy`.

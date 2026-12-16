@@ -56,7 +56,7 @@ Ricochet sends these through the proxy:
 
 Ricochet passes your proxy variables to your content under the same names, and replaces any proxy variables you set on an item.
 Set each variable in upper and lower case, such as `HTTPS_PROXY` and `https_proxy`, if your developers use tools that read only one case.
-You can give an item its own proxy only when ricochet has no proxy variables set.
+Ricochet keeps the proxy variables you set on an item only when it has no `HTTP_PROXY`, `HTTPS_PROXY` or `ALL_PROXY` set, in either case.
 
 Anyone who deploys content can still write code that ignores these variables and connects to the internet directly.
 To require the proxy, block direct outbound traffic at the network, such as with a firewall rule or a Kubernetes `NetworkPolicy`.

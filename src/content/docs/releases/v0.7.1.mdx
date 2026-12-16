@@ -1,6 +1,6 @@
 ---
 title: v0.7.1
-docs: release notes for Ricochet v0.7.1
+description: Ricochet upgrades cleanly after a partly applied database migration and starts faster.
 slug: releases/v0.7.1
 tableOfContents: false
 template: splash
@@ -12,6 +12,6 @@ template: splash
 
 - Upgrades now cope with database migrations that only partly ran, so updating Ricochet no longer fails.
 - Ricochet no longer runs the migration step that broke database checksums between dev and release builds.
-- renv restore now works in kubernetes and linux, since each one has its own restore command.
+- renv restore now works on Kubernetes and Linux, since each one has its own restore command.
 - Startup no longer waits for filesystem walks that gather environment info, since they now run in the background.
 - A new unprefixed musl-g++ wrapper fixes build errors in same-architecture container builds.

@@ -1,0 +1,37 @@
+---
+title: v0.27.0
+description: Release notes for Ricochet v0.27.0.
+slug: releases/v0.27.0
+tableOfContents: false
+template: splash
+---
+
+**Released: December 10, 2026**
+
+### Features
+
+- The Explore page now provides guidance on how to deploy when there is nothing yet listed.
+- Admins can post announcements at the top of every page under **Server Settings** > **Announcements**, with a type, an optional button, and an optional start and end time.
+- Upon a version upgrade, ricochet now displays a banner with a link to the release notes.
+- Expired licenses are now enforced on private apps and tasks.
+- A new `/logout?next=` route was added enabling applications to sign people out without having to expose the ricochet UI.
+- A new environment variable `RICOCHET_CONTENT_SLUG` is injected when a `slug` is set on the content item.
+- A change to the `slug` restarts all workers ensuring that the `RICOCHET_CONTENT_SLUG` is up to date at all times.
+
+### Enhancements
+
+- Improved mobile tab layout.
+- Changes to an item's settings via API are now recorded.
+- Failed deployments are prioritized for deletion when an item exceeds `max_deployments`.
+- On multi-arch Kubernetes clusters Python deployments now create an `arm64` and `amd64` caches for `uv`.
+
+### Security
+
+- Fixed a bug where API keys expiry was not enforced on private apps and APIs.
+
+### Fixes
+
+- Saving a slug or entrypoint without changing it no longer restarts the app.
+- On Kubernetes, Ricochet refuses app CPU and memory settings that the namespace's limits or quotas would reject.
+- Fixed a bug where timeouts could make container creation fail.
+- Fixed a bug where Git credentials were not able to be saved on Postgres.

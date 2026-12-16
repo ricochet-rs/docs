@@ -39,23 +39,23 @@ steps:
   - name: "Upload to S3"
     image: reg.ricochet.rs/docker.io/rclone/rclone:1.76
     environment:
-      RCLONE_CONFIG_B2_TYPE: s3
-      RCLONE_CONFIG_B2_PROVIDER: Other
-      RCLONE_CONFIG_B2_REGION: eu-central-003
-      RCLONE_CONFIG_B2_ENDPOINT: https://s3.eu-central-003.backblazeb2.com
-      RCLONE_CONFIG_B2_FORCE_PATH_STYLE: "true"
-      RCLONE_CONFIG_B2_ACCESS_KEY_ID:
+      RCLONE_CONFIG_SCW_TYPE: s3
+      RCLONE_CONFIG_SCW_PROVIDER: Scaleway
+      RCLONE_CONFIG_SCW_REGION: fr-par
+      RCLONE_CONFIG_SCW_ENDPOINT: https://s3.fr-par.scw.cloud
+      RCLONE_CONFIG_SCW_FORCE_PATH_STYLE: "true"
+      RCLONE_CONFIG_SCW_ACCESS_KEY_ID:
         from_secret:
           integration: 1
-          path: backblaze/tokens/cicd
-          key: keyID
-      RCLONE_CONFIG_B2_SECRET_ACCESS_KEY:
+          path: scaleway/storage/releases
+          key: access_key_id
+      RCLONE_CONFIG_SCW_SECRET_ACCESS_KEY:
         from_secret:
           integration: 1
-          path: backblaze/tokens/cicd
-          key: applicationKey
+          path: scaleway/storage/releases
+          key: secret_access_key
     commands:
-      - rclone copy dist/ b2:ricochet-docs --checksum --transfers 16 --fast-list --retries 3
+      - rclone copy dist/ scw:ricochet-docs --checksum --transfers 16 --fast-list --retries 3
     when:
       - event: manual
       - event: push

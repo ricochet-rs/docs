@@ -25,7 +25,7 @@ Install `ricochet-server` on a single host from a native Linux package or a stan
     ```sh
     VERSION=$(curl -s https://ricochet.rs/releases.json | grep -o '"latest": *"[^"]*"' | grep -o 'v[0-9.]*')
     ARCH=$(dpkg --print-architecture)
-    curl -fLO https://s3.eu-central-003.backblazeb2.com/ricochet-server/${VERSION#v}/ricochet-server_${VERSION#v}-1_${ARCH}.deb
+    curl -fLO https://dl.ricochet.rs/ricochet-server/${VERSION#v}/ricochet-server_${VERSION#v}-1_${ARCH}.deb
     sudo apt install ./ricochet-server_${VERSION#v}-1_${ARCH}.deb
     ```
   </TabItem>
@@ -33,7 +33,7 @@ Install `ricochet-server` on a single host from a native Linux package or a stan
     ```sh
     VERSION=$(curl -s https://ricochet.rs/releases.json | grep -o '"latest": *"[^"]*"' | grep -o 'v[0-9.]*')
     ARCH=$(uname -m)
-    curl -fLO https://s3.eu-central-003.backblazeb2.com/ricochet-server/${VERSION#v}/ricochet-server-${VERSION#v}-1.el10.${ARCH}.rpm
+    curl -fLO https://dl.ricochet.rs/ricochet-server/${VERSION#v}/ricochet-server-${VERSION#v}-1.el10.${ARCH}.rpm
     sudo dnf install ./ricochet-server-${VERSION#v}-1.el10.${ARCH}.rpm
     ```
   </TabItem>
@@ -48,10 +48,10 @@ Install `ricochet-server` on a single host from a native Linux package or a stan
     ```sh
     VERSION=$(curl -s https://ricochet.rs/releases.json | grep -o '"latest": *"[^"]*"' | grep -o 'v[0-9.]*')
     # For x86_64
-    curl -fLO https://s3.eu-central-003.backblazeb2.com/ricochet-server/${VERSION#v}/ricochet-${VERSION#v}-x86_64.tar.gz
+    curl -fLO https://dl.ricochet.rs/ricochet-server/${VERSION#v}/ricochet-${VERSION#v}-x86_64.tar.gz
 
     # Or for aarch64
-    # curl -fLO https://s3.eu-central-003.backblazeb2.com/ricochet-server/${VERSION#v}/ricochet-${VERSION#v}-aarch64.tar.gz
+    # curl -fLO https://dl.ricochet.rs/ricochet-server/${VERSION#v}/ricochet-${VERSION#v}-aarch64.tar.gz
 
     # Extract and install as ricochet
     tar -xzf ricochet-${VERSION#v}-*.tar.gz
@@ -218,7 +218,7 @@ To upgrade, download the new package and install it over the old one.
     ```sh
     VERSION=$(curl -s https://ricochet.rs/releases.json | grep -o '"latest": *"[^"]*"' | grep -o 'v[0-9.]*')
     ARCH=$(dpkg --print-architecture)
-    curl -fLO https://s3.eu-central-003.backblazeb2.com/ricochet-server/${VERSION#v}/ricochet-server_${VERSION#v}-1_${ARCH}.deb
+    curl -fLO https://dl.ricochet.rs/ricochet-server/${VERSION#v}/ricochet-server_${VERSION#v}-1_${ARCH}.deb
     sudo apt install ./ricochet-server_${VERSION#v}-1_${ARCH}.deb
     sudo systemctl restart ricochet-server.service
     ```
@@ -227,7 +227,7 @@ To upgrade, download the new package and install it over the old one.
     ```sh
     VERSION=$(curl -s https://ricochet.rs/releases.json | grep -o '"latest": *"[^"]*"' | grep -o 'v[0-9.]*')
     ARCH=$(uname -m)
-    curl -fLO https://s3.eu-central-003.backblazeb2.com/ricochet-server/${VERSION#v}/ricochet-server-${VERSION#v}-1.el10.${ARCH}.rpm
+    curl -fLO https://dl.ricochet.rs/ricochet-server/${VERSION#v}/ricochet-server-${VERSION#v}-1.el10.${ARCH}.rpm
     sudo dnf install ./ricochet-server-${VERSION#v}-1.el10.${ARCH}.rpm
     sudo systemctl restart ricochet-server.service
     ```
@@ -246,7 +246,7 @@ Download and install the latest release:
 
 ```sh
 VERSION=$(curl -s https://ricochet.rs/releases.json | grep -o '"latest": *"[^"]*"' | grep -o 'v[0-9.]*')
-curl -fLO https://s3.eu-central-003.backblazeb2.com/ricochet-server/${VERSION#v}/ricochet-${VERSION#v}-aarch64-macos.tar.gz
+curl -fLO https://dl.ricochet.rs/ricochet-server/${VERSION#v}/ricochet-${VERSION#v}-aarch64-macos.tar.gz
 tar -xzf ricochet-${VERSION#v}-aarch64-macos.tar.gz
 chmod +x ricochet-server
 sudo mv ricochet-server /usr/local/bin/ricochet-server
@@ -270,7 +270,7 @@ Run these commands in PowerShell, and replace `x86_64` with `aarch64` on arm64:
 
 ```powershell
 $Version = (Invoke-RestMethod https://ricochet.rs/releases.json).latest.TrimStart("v")
-Invoke-WebRequest "https://s3.eu-central-003.backblazeb2.com/ricochet-server/$Version/ricochet-$Version-x86_64-windows.zip" -OutFile "ricochet-$Version-x86_64-windows.zip"
+Invoke-WebRequest "https://dl.ricochet.rs/ricochet-server/$Version/ricochet-$Version-x86_64-windows.zip" -OutFile "ricochet-$Version-x86_64-windows.zip"
 Expand-Archive "ricochet-$Version-x86_64-windows.zip" -DestinationPath . -Force
 New-Item -ItemType Directory -Force "$env:LOCALAPPDATA\Programs\Ricochet" | Out-Null
 Move-Item .\ricochet-server.exe "$env:LOCALAPPDATA\Programs\Ricochet\ricochet-server.exe" -Force

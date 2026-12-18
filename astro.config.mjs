@@ -3,7 +3,6 @@ import { defineConfig } from "astro/config";
 import starlight from "@astrojs/starlight";
 import sitemap from "@astrojs/sitemap";
 import { agentDiscovery } from "@ricochet-rs/agent-discovery";
-import starlightThemeNova from "starlight-theme-nova";
 import tailwindcss from "@tailwindcss/vite";
 // https://docs.astro.build/en/guides/integrations-guide/markdoc //
 import markdoc from "@astrojs/markdoc";
@@ -15,6 +14,32 @@ import { latestVersionRedirectsIntegration } from "./scripts/latest-version-redi
 import rehypeMermaid from "rehype-mermaid";
 import rehypeFigure from "rehype-figure";
 import rehypeTrailingSlash from "./scripts/rehype-trailing-slash.mjs";
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+
+const copyIconSvg = readFileSync(
+  fileURLToPath(import.meta.resolve("@phosphor-icons/core/regular/copy.svg")),
+  "utf8",
+);
+
+// Label the bar of an untitled code block with "Terminal" for shell commands, or with its language
+const codeBarLabels = {
+  sh: "Terminal",
+  bash: "Terminal",
+  shell: "Terminal",
+  zsh: "Terminal",
+  powershell: "Terminal",
+  r: "R",
+  julia: "Julia",
+  python: "Python",
+  toml: "TOML",
+  yaml: "YAML",
+  json: "JSON",
+  js: "JavaScript",
+  nginx: "Nginx",
+  haproxy: "HAProxy",
+  caddy: "Caddy",
+};
 
 // https://astro.build/config
 export default defineConfig({
@@ -66,6 +91,7 @@ export default defineConfig({
       description:
         "Deploy and run R, Julia, and Python apps, APIs, reports, and scripts with ricochet.",
       customCss: [
+        "@fontsource-variable/inter",
         "./src/styles/theme.css",
         "./src/styles/starlight-mappings.css",
         "./src/styles/global.css",
@@ -161,9 +187,11 @@ export default defineConfig({
         Sidebar: "./src/components/Sidebar.astro",
         // Override Pagination to render backticks as code
         Pagination: "./src/components/Pagination.astro",
-        // Override Header to add release notes icon on mobile
         Header: "./src/components/Header.astro",
         Footer: "./src/components/Footer.astro",
+        // Lay out the top bar, sidebar, content and footer in one bordered container
+        PageFrame: "./src/components/PageFrame.astro",
+        TwoColumnContent: "./src/components/TwoColumnContent.astro",
       },
       // https://expressive-code.com/reference/configuration/
       expressiveCode: {
@@ -173,13 +201,47 @@ export default defineConfig({
         useStarlightUiThemeColors: false,
         // Shiki ships no grammar for these, so render them as plain text
         shiki: { langAlias: { caddy: "txt", haproxy: "txt" } },
+        // Give every block the same editor frame, because we style one bar for all of them in `src/styles/custom.css`
+        defaultProps: { frame: "code" },
+        plugins: [
+          {
+            name: "code-bar-label",
+            hooks: {
+              postprocessRenderedBlock: ({ codeBlock, renderData }) => {
+                const label = codeBarLabels[codeBlock.language];
+                const header = renderData.blockAst.children.find(
+                  (node) =>
+                    node.type === "element" && node.tagName === "figcaption",
+                );
+                if (label && header && !codeBlock.props.title) {
+                  header.properties.dataLabel = label;
+                }
+              },
+            },
+          },
+        ],
         styleOverrides: {
           borderRadius: "0",
-          codePaddingBlock: "0.8rem",
-          codeFontSize: "0.775rem",
+          borderColor: "var(--border)",
+          codeBackground: "var(--card)",
+          codeFontFamily: "var(--font-mono)",
+          codeFontSize: "13px",
+          codeLineHeight: "1.8",
+          codePaddingBlock: "18px",
+          codePaddingInline: "20px",
+          frames: {
+            shadowColor: "transparent",
+            editorBackground: "var(--card)",
+            terminalBackground: "var(--card)",
+            copyIcon: `url("data:image/svg+xml,${encodeURIComponent(copyIconSvg)}")`,
+            inlineButtonForeground: "var(--muted-foreground)",
+            inlineButtonBorderOpacity: "0",
+            inlineButtonBackgroundIdleOpacity: "0",
+            inlineButtonBackgroundHoverOrFocusOpacity: "0",
+            inlineButtonBackgroundActiveOpacity: "0",
+          },
         },
       },
-      // https://github.com/ocavue/starlight-theme-nova
       plugins: [
         starlightVersions({
           current: { label: "0.27 (latest)", redirect: "root" },
@@ -200,7 +262,7 @@ export default defineConfig({
               updateConfig({
                 components: {
                   ...config.components,
-                  // Override the `ThemeSelect` component from the Nova theme
+                  // Replace the `starlight-versions` ThemeSelect, because we render the version select in our Header
                   ThemeSelect: "./src/components/ThemeSelect.astro",
                   // Override Banner and PageTitle to remove version outdated warnings
                   Banner: "./src/components/Banner.astro",
@@ -210,15 +272,6 @@ export default defineConfig({
             },
           },
         },
-        starlightThemeNova({
-          nav: [
-            { label: "Release Notes", href: "/releases/" },
-            {
-              label: "API Reference",
-              href: "https://try.ricochet.rs/api/docs",
-            },
-          ],
-        }),
         starlightLinksValidator({
           errorOnRelativeLinks: false,
         }),
@@ -229,12 +282,8 @@ export default defineConfig({
         }),
         starlightScrollToTop(),
       ],
+      // Order these as you want them in the footer
       social: [
-        {
-          icon: "github",
-          label: "GitHub",
-          href: "https://github.com/ricochet-rs/docs",
-        },
         {
           icon: "discord",
           label: "Discord",
@@ -244,6 +293,11 @@ export default defineConfig({
           icon: "matrix",
           label: "Matrix",
           href: "https://matrix.ricochet.rs",
+        },
+        {
+          icon: "github",
+          label: "GitHub",
+          href: "https://github.com/ricochet-rs/docs",
         },
       ],
       editLink: {

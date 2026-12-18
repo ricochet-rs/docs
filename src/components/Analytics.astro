@@ -38,19 +38,24 @@ const { hasSidebar, toc } = Astro.locals.starlightRoute;
     z-index: 101;
     border-top: 1px solid var(--border);
     background: var(--background);
-    font-family: var(--font-sans);
+    font-family: var(--sl-font);
   }
   aside[hidden] {
     display: none;
   }
-  @media (min-width: 48rem) {
+  /* Line the banner up with the content column inside the page container */
+  @media (min-width: 64em) {
+    aside {
+      --frame-inset: calc(max(20px, (100vw - 1400px) / 2) + 1px);
+      inset-inline: var(--frame-inset);
+    }
     .has-sidebar {
-      left: var(--sl-sidebar-width);
+      left: calc(var(--frame-inset) + var(--sl-sidebar-width) + 1px);
     }
   }
   @media (min-width: 72rem) {
     .has-toc {
-      right: var(--toc-width);
+      right: calc(var(--frame-inset) + var(--sl-sidebar-width) + 1px);
     }
   }
   .inner {

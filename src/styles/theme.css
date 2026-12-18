@@ -137,6 +137,27 @@
   --spacing: 0.25rem;
 }
 
+/* Extensions from ui-design/assets/tokens.css */
+:root {
+  --health-ready: oklch(0.5 0.15 145);
+  --surface: #f7f4f5;
+  --surface-strong: #efeaec;
+  --sidebar-foreground: #4a4247;
+  --placeholder: #a39ca0;
+  --primary-soft: color-mix(in oklch, var(--ring) 8%, transparent);
+  /* The bar above a code block, one step darker than the code */
+  --code-bar: var(--surface);
+}
+
+:root[data-theme="dark"] {
+  --health-ready: oklch(0.75 0.18 145);
+  --surface: #1a1418;
+  --surface-strong: #2c262b;
+  --sidebar-foreground: #d9d4d7;
+  --placeholder: #6b6469;
+  --code-bar: var(--background);
+}
+
 body {
   letter-spacing: var(--tracking-normal);
 }

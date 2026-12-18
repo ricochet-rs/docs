@@ -29,6 +29,14 @@
   --sl-color-hairline: var(--border);
   --sl-color-hairline-light: var(--border);
   --sl-color-hairline-shade: var(--border);
+
+  /* Fonts */
+  --sl-font: "Inter Variable", var(--font-sans);
+  --sl-font-mono: var(--font-mono);
+
+  /* Shell layout */
+  --sl-nav-height: 64px;
+  --sl-sidebar-width: 260px;
 }
 
 /* Starlight variable mappings - Dark mode */

@@ -1,77 +1,49 @@
 ---
-import { logos } from "virtual:starlight/user-images";
-import config from "virtual:starlight/user-config";
-import VersionSelect from "./VersionSelect.astro";
+import rabbit from "../assets/ricochet-rabbit.svg?raw";
+
 const { siteTitle, siteTitleHref } = Astro.locals.starlightRoute;
 ---
 
-<div class="site-title-wrapper">
-  <a href={siteTitleHref} class="site-title sl-flex">
-    {config.logo && logos.dark && (
-      <>
-        <img
-          class:list={{
-            "light:sl-hidden print:hidden": !("src" in config.logo),
-          }}
-          alt={config.logo.alt}
-          src={logos.dark.src}
-          width={logos.dark.width}
-          height={logos.dark.height}
-        />
-        {/* Show light alternate if a user configure both light and dark logos. */}
-        {!("src" in config.logo) && (
-          <img
-            class="dark:sl-hidden print:block"
-            alt={config.logo.alt}
-            src={logos.light?.src}
-            width={logos.light?.width}
-            height={logos.light?.height}
-          />
-        )}
-      </>
-    )}
-    <span
-      class:list={[
-        "font-mono",
-        "font-bold",
-        "dark:text-white",
-        "mx-auto",
-        "sm:mx-0",
-        { "sr-only": config.logo?.replacesTitle },
-      ]}
-      translate="no"
-    >
-      {siteTitle}
-    </span>
-  </a>
-  <VersionSelect />
-</div>
+<a href={siteTitleHref} class="site-title">
+  <span class="rabbit" aria-hidden="true" set:html={rabbit} />
+  <span class="wordmark" translate="no">
+    {siteTitle}
+  </span>
+  <span class="docs">docs</span>
+</a>
 
 <style>
   @layer starlight.core {
-    .site-title-wrapper {
+    .site-title {
       display: flex;
       align-items: center;
-      gap: 2rem;
-    }
-    .site-title {
-      align-items: center;
-      gap: var(--sl-nav-gap);
-      font-size: var(--sl-text-h4);
-      color: var(--sl-color-text-accent);
+      gap: 8px;
+      flex-shrink: 0;
+      color: var(--foreground);
       text-decoration: none;
       white-space: nowrap;
-      min-width: 0;
     }
-    span {
-      overflow: hidden;
+
+    .rabbit {
+      display: flex;
+      width: 24px;
+      height: 24px;
     }
-    img {
-      height: calc(var(--sl-nav-height) - 2 * var(--sl-nav-pad-y));
-      width: auto;
-      max-width: 100%;
-      object-fit: contain;
-      object-position: 0 50%;
+
+    .rabbit :global(svg) {
+      width: 100%;
+      height: 100%;
+    }
+
+    .wordmark {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .docs {
+      color: var(--muted-foreground);
+      font-size: 18px;
     }
   }
 </style>

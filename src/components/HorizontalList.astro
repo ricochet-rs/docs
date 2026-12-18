@@ -71,40 +71,50 @@ const sidebars = Astro.locals.starlightUtils.multiSidebar.map((sidebar) => {
   ))}
 </starlight-multi-sidebar-tabs>
 <style>
-  starlight-tabs {
-    display: block;
-  }
-
-  .tablist-wrapper {
-    overflow-x: auto;
+  starlight-multi-sidebar-tabs {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
   }
 
   [role="tablist"] {
-    display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: 1fr;
-    justify-content: space-around;
+    display: flex;
+    height: 36px;
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--border);
     list-style: none;
-    padding-inline: 0.5rem;
-    padding-block-end: var(--sl-nav-pad-y);
+  }
+
+  .tab {
+    display: flex;
+    flex: 1 1 auto;
+  }
+
+  .tab + .tab {
+    border-inline-start: 1px solid var(--border);
   }
 
   .tab > [role="tab"] {
-    display: block;
-    text-align: center;
-    font-size: var(--sl-text-base);
-    font-weight: 400;
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    padding-inline: 8px;
+    color: var(--muted-foreground);
+    font-size: 13px;
+    font-weight: 600;
     text-decoration: none;
-    color: var(--sl-color-gray-2);
-    border-bottom: 1px solid var(--sl-color-gray-5);
-    padding-inline: 0.2rem;
+    white-space: nowrap;
+  }
+
+  .tab > [role="tab"]:hover {
+    color: var(--foreground);
   }
 
   .tab > [role="tab"][aria-selected="true"] {
-    font-weight: 600;
-    border-width: 2px;
-    border-color: var(--sl-color-text-accent);
-    color: var(--sl-color-white);
+    background-color: var(--surface-strong);
+    color: var(--foreground);
   }
 
   .tab > [role="tab"] > *:not(:last-child) {

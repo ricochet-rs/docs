@@ -20,51 +20,185 @@
 
 /* Override Starlight component border-radius */
 @layer components {
-  * {
+  *,
+  *::before,
+  *::after {
     border-radius: 0 !important;
   }
+}
+
+/*
+ * Code blocks: put a bar with window controls, a tab with the title or
+ * language, and a copy button above the code. Fold a tab group with only code
+ * in each tab into one block, with its tabs in the bar.
+ */
+:root {
+  --window-controls: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 10'%3E%3Ccircle cx='5' cy='5' r='5'/%3E%3Ccircle cx='22' cy='5' r='5'/%3E%3Ccircle cx='39' cy='5' r='5'/%3E%3C/svg%3E");
+}
+
+.expressive-code .frame {
+  border: 1px solid var(--border);
+}
+
+.expressive-code .frame pre {
+  border: 0;
+}
+
+.expressive-code .frame .header,
+starlight-tabs:not(:has(> [role="tabpanel"] > :not(.expressive-code)))
+  > .tablist-wrapper {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  height: 40px;
+  padding: 0 44px 0 14px;
+  border: 0;
+  background: var(--code-bar);
+  overflow: hidden;
+}
+
+starlight-tabs:not(:has(> [role="tabpanel"] > :not(.expressive-code)))
+  > .tablist-wrapper {
+  border: 1px solid var(--border);
+  border-bottom: 0;
+}
+
+.expressive-code .frame .header::before,
+starlight-tabs:not(:has(> [role="tabpanel"] > :not(.expressive-code)))
+  > .tablist-wrapper::before {
+  content: "";
+  position: static;
+  flex-shrink: 0;
+  width: 44px;
+  height: 10px;
+  margin-bottom: 11px;
+  border: 0;
+  opacity: 1;
+  background-color: var(--input);
+  mask: var(--window-controls) no-repeat;
+}
+
+.expressive-code .frame .header .title,
+.expressive-code .frame .header[data-label]::after,
+starlight-tabs:not(:has(> [role="tabpanel"] > :not(.expressive-code)))
+  [role="tab"] {
+  display: flex;
+  align-items: center;
+  height: 32px;
+  min-width: 0;
+  margin: 0;
+  padding: 0 14px;
+  border: 0;
+  background: var(--card);
+  color: var(--foreground);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.expressive-code .frame .header .title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.expressive-code .frame .header .title::after {
+  display: none;
+}
+
+.expressive-code .frame .header[data-label]::after {
+  content: attr(data-label);
+  position: static;
+}
+
+.expressive-code .frame .copy {
+  inset-block-start: 8px;
+  inset-inline-end: 4px;
+}
+
+.expressive-code .frame .copy button {
+  width: 32px;
+  height: 32px;
+  background: transparent;
+  opacity: 1;
+}
+
+.expressive-code .frame .copy button::after {
+  margin: 8px;
+}
+
+.expressive-code .frame .copy button:hover::after,
+.expressive-code .frame .copy button:focus-visible::after {
+  background-color: var(--foreground);
+}
+
+starlight-tabs:not(:has(> [role="tabpanel"] > :not(.expressive-code)))
+  [role="tablist"] {
+  display: flex;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+starlight-tabs:not(:has(> [role="tabpanel"] > :not(.expressive-code))) .tab {
+  margin: 0;
+}
+
+starlight-tabs:not(:has(> [role="tabpanel"] > :not(.expressive-code)))
+  [role="tab"]:not([aria-selected="true"]) {
+  background: none;
+  color: var(--muted-foreground);
+}
+
+starlight-tabs:not(:has(> [role="tabpanel"] > :not(.expressive-code)))
+  [role="tab"]:not([aria-selected="true"]):hover {
+  color: var(--foreground);
+}
+
+starlight-tabs:not(:has(> [role="tabpanel"] > :not(.expressive-code)))
+  > [role="tabpanel"] {
+  margin-top: 0;
+}
+
+starlight-tabs:not(:has(> [role="tabpanel"] > :not(.expressive-code)))
+  > [role="tabpanel"]
+  .frame {
+  border-top: 0;
+}
+
+starlight-tabs:not(:has(> [role="tabpanel"] > :not(.expressive-code)))
+  > [role="tabpanel"]
+  .frame
+  .header {
+  display: none;
+}
+
+/* Lift the copy button into the tab bar, 8px below its top edge */
+starlight-tabs:not(:has(> [role="tabpanel"] > :not(.expressive-code)))
+  > [role="tabpanel"]
+  .frame
+  .copy {
+  inset-block-start: -32px;
+}
+
+/* Give asides the surface fill and hairline border, with the variant color on the edge */
+.starlight-aside {
+  border: 1px solid var(--border);
+  border-inline-start: 2px solid var(--sl-color-asides-border);
+  background-color: var(--surface);
+}
+
+.starlight-aside--note {
+  --sl-color-asides-text-accent: var(--primary);
+  --sl-color-asides-border: var(--primary);
 }
 
 /* avoids flackering when switching between items */
 :where(.astro-3ii7xxms) {
   border: 1px solid transparent;
-}
-
-/* Override sidebar tab styles */
-.tab > [role="tab"] {
-  border: none !important;
-  border-bottom: 2px solid transparent !important;
-}
-
-.tab > [role="tab"][aria-selected="true"] {
-  border-bottom: 2px solid var(--sl-color-text-accent) !important;
-}
-
-/* Narrower than Starlight's 18.75rem default. The three tabs and the longest
-sidebar labels both still fit, and the content column gains the difference. */
-:root {
-  --sl-sidebar-width: 17.5rem;
-}
-
-/* Size each sidebar tab to its own label rather than to an equal share of the
-sidebar, then centre the row. Equal columns padded the short labels with empty
-space and still left "Self-Hosted" too narrow, so it broke at its hyphen. */
-starlight-multi-sidebar-tabs .tablist-wrapper [role="tablist"] {
-  grid-auto-columns: max-content;
-  justify-content: center;
-  padding-inline: 0;
-}
-
-/* Space the tabs with their own padding rather than a gap between them, so the
-hover and active backgrounds reach the neighbouring tab instead of hugging the
-text. */
-starlight-multi-sidebar-tabs
-  .tablist-wrapper
-  [role="tablist"]
-  > .tab
-  > [role="tab"] {
-  padding-inline: 0.5rem;
-  white-space: nowrap;
 }
 
 /* Theme-responsive logo */
@@ -77,34 +211,14 @@ starlight-multi-sidebar-tabs
   filter: invert(1);
 }
 
-/* Sidebar styles using shadcn sidebar variables */
-.sidebar-content {
-  background-color: var(--sidebar);
-}
-
-.sidebar-content a:hover,
-.sidebar-content a:focus {
-  background-color: var(--sidebar-accent) !important;
-  color: var(--sidebar-accent-foreground) !important;
-}
-
 /* Custom root styles */
 :root {
   /* Smaller base font size (default is 16px) */
   font-size: 14px;
-  /* ToC (right sidebar) width */
-  --toc-width: 15rem;
   /* Main content width (default is ~700px) */
   --sl-content-width: 800px;
   /* Code font size */
   --sl-text-code: 0.775rem;
-}
-
-@media (min-width: 72rem) {
-  .right-sidebar-container,
-  .right-sidebar {
-    width: var(--toc-width);
-  }
 }
 
 /* Reduce top margin on h2 */
@@ -147,19 +261,4 @@ h6 code {
   font-size: 0.85em;
   background-color: var(--sl-color-bg-inline-code);
   padding: 0.1em 0.3em;
-}
-
-/* Fix social icons visibility - Tailwind md:flex not working properly */
-@media (min-width: 768px) {
-  header .hidden.items-center.gap-2 {
-    display: flex !important;
-  }
-}
-
-/* Align mobile search icon size with other header icons */
-@media (max-width: 767px) {
-  button[data-open-modal] {
-    height: 2rem !important;
-    font-size: 1rem !important;
-  }
 }

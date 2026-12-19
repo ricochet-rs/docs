@@ -4,45 +4,52 @@ import Search from "virtual:starlight/components/Search";
 import SiteTitle from "virtual:starlight/components/SiteTitle";
 import ThemeSelect from "virtual:starlight/components/ThemeSelect";
 import VersionSelect from "./VersionSelect.astro";
+import discordLogo from "@phosphor-icons/core/regular/discord-logo.svg?raw";
 import githubLogo from "@phosphor-icons/core/regular/github-logo.svg?raw";
 import list from "@phosphor-icons/core/regular/list.svg?raw";
 import magnifyingGlassUrl from "@phosphor-icons/core/regular/magnifying-glass.svg?url";
+import matrixLogo from "@phosphor-icons/core/regular/matrix-logo.svg?raw";
 import x from "@phosphor-icons/core/regular/x.svg?raw";
 
-const github = config.social?.find((link) => link.icon === "github");
+// Order these as you want them in the top bar
+const socialIcons: Record<string, string> = {
+  github: githubLogo,
+  discord: discordLogo,
+  matrix: matrixLogo,
+};
+const social = Object.keys(socialIcons).flatMap((icon) =>
+  (config.social ?? []).filter((link) => link.icon === icon),
+);
 ---
 
 <div class="header-bar">
   <SiteTitle />
+  <div class="version print:hidden">
+    <VersionSelect />
+  </div>
+  <nav class="links print:hidden" aria-label="Site">
+    <a href="/releases/">Releases</a>
+    <a href="https://try.ricochet.rs/api/docs">API reference</a>
+  </nav>
+  <div class="spacer"></div>
   <div
     class="search print:hidden"
     style={`--search-icon: url("${magnifyingGlassUrl}")`}
   >
     <Search />
   </div>
-  <div class="spacer"></div>
-  <nav class="links print:hidden" aria-label="Site">
-    <a href="/releases/">Releases</a>
-    <a href="https://try.ricochet.rs/api/docs">API reference</a>
-  </nav>
-  <div class="version print:hidden">
-    <VersionSelect />
-  </div>
   <div class="icons print:hidden">
-    {github && (
+    {social.map((link) => (
       <a
-        class="icon-button github"
-        href={github.href}
-        aria-label={github.label}
-        title={github.label}
-        set:html={githubLogo}
+        class="icon-button social"
+        href={link.href}
+        aria-label={link.label}
+        title={link.label}
+        set:html={socialIcons[link.icon]}
       />
-    )}
+    ))}
     <ThemeSelect />
   </div>
-  <a class="try print:hidden" href="https://try.ricochet.rs">
-    Try ricochet
-  </a>
   <button
     type="button"
     class="menu-button print:hidden"
@@ -66,7 +73,6 @@ const github = config.social?.find((link) => link.icon === "github");
     .search {
       width: 400px;
       min-width: 0;
-      margin-inline-start: 8px;
     }
 
     .search :global(button[data-open-modal]) {
@@ -74,7 +80,6 @@ const github = config.social?.find((link) => link.icon === "github");
       align-items: center;
       gap: 10px;
       width: 100%;
-      max-width: none;
       height: 36px;
       padding: 0 8px 0 12px;
       border: 1px solid var(--input);
@@ -165,23 +170,6 @@ const github = config.social?.find((link) => link.icon === "github");
       height: 18px;
     }
 
-    .try {
-      display: inline-flex;
-      align-items: center;
-      height: 36px;
-      padding: 0 16px;
-      background-color: var(--primary);
-      color: var(--primary-foreground);
-      font-size: 14px;
-      font-weight: 600;
-      text-decoration: none;
-      white-space: nowrap;
-    }
-
-    .try:hover {
-      opacity: 0.9;
-    }
-
     .menu-button {
       display: flex;
       align-items: center;
@@ -210,8 +198,7 @@ const github = config.social?.find((link) => link.icon === "github");
     @media (max-width: 63.99em) {
       .search,
       .links,
-      .github,
-      .try {
+      .social {
         display: none;
       }
       .header-bar {
@@ -230,5 +217,10 @@ const github = config.social?.find((link) => link.icon === "github");
         display: none;
       }
     }
+  }
+
+  /* Override Starlight's unlayered 22rem cap on the search button outside the layer */
+  .search :global(button[data-open-modal]) {
+    max-width: none;
   }
 </style>

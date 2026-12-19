@@ -102,13 +102,8 @@ const legal = [
                 </li>
               )}
             </ul>
-            <div class="menu-actions">
-              <div class="menu-version">
-                <VersionSelect />
-              </div>
-              <a class="menu-try" href="https://try.ricochet.rs">
-                Try ricochet
-              </a>
+            <div class="menu-version">
+              <VersionSelect />
             </div>
           </div>
           {hasSidebar && <slot name="sidebar" />}
@@ -267,22 +262,8 @@ const legal = [
       color: var(--foreground);
     }
 
-    .menu-actions {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .menu-try {
-      display: inline-flex;
-      align-items: center;
-      height: 36px;
-      padding: 0 16px;
-      background-color: var(--primary);
-      color: var(--primary-foreground);
-      font-size: 14px;
-      font-weight: 600;
-      text-decoration: none;
+    .menu-version {
+      align-self: flex-start;
     }
 
     .site-footer {

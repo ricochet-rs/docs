@@ -11,13 +11,22 @@ import sun from "@phosphor-icons/core/regular/sun.svg?raw";
     aria-label={Astro.locals.t("themeSelect.accessibleLabel")}
     data-theme="auto"
   >
-    <span class="icon auto" aria-hidden="true" set:html={desktop} />
-    <span class="icon light" aria-hidden="true" set:html={sun} />
-    <span class="icon dark" aria-hidden="true" set:html={moon} />
+    <span class="option auto">
+      <span class="icon" aria-hidden="true" set:html={desktop} />
+      Auto
+    </span>
+    <span class="option light">
+      <span class="icon" aria-hidden="true" set:html={sun} />
+      Light
+    </span>
+    <span class="option dark">
+      <span class="icon" aria-hidden="true" set:html={moon} />
+      Dark
+    </span>
   </button>
 </starlight-theme-select>
 
-{/* Inlined so the button shows the stored theme's icon on first paint */}
+{/* Inline this script so you see the stored theme's icon and label on first paint */}
 <script is:inline>
   (() => {
     let stored = null;
@@ -37,13 +46,14 @@ import sun from "@phosphor-icons/core/regular/sun.svg?raw";
   .theme-toggle {
     display: flex;
     align-items: center;
-    justify-content: center;
-    width: 32px;
     height: 32px;
-    padding: 0;
+    padding: 0 7px;
     border: 0;
     background: none;
     color: var(--muted-foreground);
+    font: inherit;
+    font-size: 14px;
+    white-space: nowrap;
     cursor: pointer;
   }
 
@@ -51,8 +61,14 @@ import sun from "@phosphor-icons/core/regular/sun.svg?raw";
     color: var(--foreground);
   }
 
-  .icon {
+  .option {
     display: none;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .icon {
+    display: flex;
     width: 18px;
     height: 18px;
   }

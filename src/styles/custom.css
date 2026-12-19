@@ -28,9 +28,9 @@
 }
 
 /*
- * Code blocks: put a bar with window controls, a tab with the title or
- * language, and a copy button above the code. Fold a tab group with only code
- * in each tab into one block, with its tabs in the bar.
+ * Code blocks: put a bar with window controls, the title or language, and a
+ * copy button above the code. Fold a tab group with only code in each tab
+ * into one block, with its tabs in the bar.
  */
 :root {
   --window-controls: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 10'%3E%3Ccircle cx='5' cy='5' r='5'/%3E%3Ccircle cx='22' cy='5' r='5'/%3E%3Ccircle cx='39' cy='5' r='5'/%3E%3C/svg%3E");
@@ -48,7 +48,7 @@
 starlight-tabs:not(:has(> [role="tabpanel"] > :not(.expressive-code)))
   > .tablist-wrapper {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   gap: 14px;
   height: 40px;
   padding: 0 44px 0 14px;
@@ -57,8 +57,10 @@ starlight-tabs:not(:has(> [role="tabpanel"] > :not(.expressive-code)))
   overflow: hidden;
 }
 
+/* Hang the tabs from the bottom of the bar */
 starlight-tabs:not(:has(> [role="tabpanel"] > :not(.expressive-code)))
   > .tablist-wrapper {
+  align-items: flex-end;
   border: 1px solid var(--border);
   border-bottom: 0;
 }
@@ -71,15 +73,37 @@ starlight-tabs:not(:has(> [role="tabpanel"] > :not(.expressive-code)))
   flex-shrink: 0;
   width: 44px;
   height: 10px;
-  margin-bottom: 11px;
   border: 0;
   opacity: 1;
   background-color: var(--input);
   mask: var(--window-controls) no-repeat;
 }
 
+/* Line the window controls up with the tab text */
+starlight-tabs:not(:has(> [role="tabpanel"] > :not(.expressive-code)))
+  > .tablist-wrapper::before {
+  margin-bottom: 11px;
+}
+
 .expressive-code .frame .header .title,
-.expressive-code .frame .header[data-label]::after,
+.expressive-code .frame .header[data-label]::after {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.expressive-code .frame .header .title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 starlight-tabs:not(:has(> [role="tabpanel"] > :not(.expressive-code)))
   [role="tab"] {
   display: flex;
@@ -97,11 +121,6 @@ starlight-tabs:not(:has(> [role="tabpanel"] > :not(.expressive-code)))
   white-space: nowrap;
 }
 
-.expressive-code .frame .header .title {
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
 .expressive-code .frame .header .title::after {
   display: none;
 }
@@ -112,7 +131,7 @@ starlight-tabs:not(:has(> [role="tabpanel"] > :not(.expressive-code)))
 }
 
 .expressive-code .frame .copy {
-  inset-block-start: 8px;
+  inset-block-start: 4px;
   inset-inline-end: 4px;
 }
 

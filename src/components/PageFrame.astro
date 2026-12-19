@@ -133,15 +133,17 @@ const legal = [
           <a href={link.href}>{link.label}</a>
         ))}
         <span class="divider" aria-hidden="true" />
-        {social.map((link) => (
-          <a
-            class="footer-icon"
-            href={link.href}
-            aria-label={link.label}
-            title={link.label}
-            set:html={socialIcons[link.icon]}
-          />
-        ))}
+        <div class="footer-social">
+          {social.map((link) => (
+            <a
+              class="footer-icon"
+              href={link.href}
+              aria-label={link.label}
+              title={link.label}
+              set:html={socialIcons[link.icon]}
+            />
+          ))}
+        </div>
       </div>
     </div>
     <nav class="legal" aria-label="Legal">
@@ -287,7 +289,8 @@ const legal = [
       display: flex;
       flex-direction: column;
       gap: 16px;
-      padding: 28px 24px;
+      /* Leave room below the footer content for the scroll-to-top button */
+      padding: 28px 24px 100px;
       border-top: 1px solid var(--border);
       font-size: 14px;
     }
@@ -352,6 +355,12 @@ const legal = [
       background-color: var(--border);
     }
 
+    .footer-social {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
     .footer-links .footer-icon {
       display: flex;
       width: 18px;
@@ -391,6 +400,15 @@ const legal = [
       .footer-links {
         margin-inline-start: 0;
       }
+
+      /* Put the social icons on their own row */
+      .divider {
+        display: none;
+      }
+
+      .footer-social {
+        flex-basis: 100%;
+      }
     }
 
     @media (min-width: 40em) {
@@ -408,6 +426,11 @@ const legal = [
 
       .header {
         padding: 0 24px;
+      }
+
+      /* Clear only the top footer row on wide screens */
+      .site-footer {
+        padding-bottom: 64px;
       }
 
       .page-body.has-sidebar {

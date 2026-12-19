@@ -3,7 +3,7 @@
     {
       "label": "Usage",
       "items": [
-        "user/quickstart",
+        { "label": "Get started", "items": ["user/quickstart"] },
         {
           "label": "Content Items",
           "autogenerate": { "directory": "user/content-items" }

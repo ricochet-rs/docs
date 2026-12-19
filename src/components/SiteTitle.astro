@@ -4,12 +4,14 @@ import rabbit from "../assets/ricochet-rabbit.svg?raw";
 const { siteTitle, siteTitleHref } = Astro.locals.starlightRoute;
 ---
 
-<a href={siteTitleHref} class="site-title">
+<a href={siteTitleHref} class="site-title" aria-label={`${siteTitle} docs`}>
   <span class="rabbit" aria-hidden="true" set:html={rabbit} />
-  <span class="wordmark" translate="no">
-    {siteTitle}
+  <span class="name">
+    <span class="wordmark" translate="no">
+      {siteTitle}
+    </span>
+    <span class="docs">docs</span>
   </span>
-  <span class="docs">docs</span>
 </a>
 
 <style>
@@ -17,7 +19,7 @@ const { siteTitle, siteTitleHref } = Astro.locals.starlightRoute;
     .site-title {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       flex-shrink: 0;
       color: var(--foreground);
       text-decoration: none;
@@ -35,15 +37,24 @@ const { siteTitle, siteTitleHref } = Astro.locals.starlightRoute;
       height: 100%;
     }
 
-    .wordmark {
+    .name {
+      display: flex;
+      align-items: baseline;
+      gap: 2px;
       font-family: var(--font-mono);
+    }
+
+    .wordmark {
       font-size: 18px;
-      font-weight: 700;
+      font-weight: 600;
+      line-height: 28px;
     }
 
     .docs {
       color: var(--muted-foreground);
-      font-size: 18px;
+      font-size: 12px;
+      font-weight: 300;
+      line-height: 16px;
     }
   }
 </style>

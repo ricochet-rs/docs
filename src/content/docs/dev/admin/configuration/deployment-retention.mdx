@@ -66,3 +66,18 @@ A per-content policy can tighten the server default but cannot relax it.
 </Aside>
 
 See [Deployment Retention](/dev/user/managing-content/3-retention-policy/) in the user guide for per-content configuration.
+
+## Package caches
+
+R, Julia, and Python deployments share one package cache per language, so ricochet installs a package once for every app that uses it.
+After each daily cleanup, and about five minutes after you delete a content item, ricochet removes the cached packages that no remaining bundle uses:
+
+- R packages that no bundle's renv library links to
+- Julia package versions, precompiled files, and artifacts that no bundle's `Manifest.toml` lists
+- Python cache entries that `uv cache prune` reports as unused
+
+Older versions of a Python package stay in the uv cache.
+ricochet skips the cleanup while any deployment is restoring its environment and tries again five minutes later.
+It also keeps anything added to a cache in the last 24 hours.
+
+Cleanup keeps every package that a kept bundle uses, so a lower `max_deployments` or `max_age_days` frees more cache space.

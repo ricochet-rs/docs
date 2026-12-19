@@ -22,13 +22,13 @@ const copyIconSvg = readFileSync(
   "utf8",
 );
 
-// Label the bar of an untitled code block with "Terminal" for shell commands, or with its language
+// Label the bar of an untitled code block with a shell prompt for shell commands, or with its language
 const codeBarLabels = {
-  sh: "Terminal",
-  bash: "Terminal",
-  shell: "Terminal",
-  zsh: "Terminal",
-  powershell: "Terminal",
+  sh: "$ zsh",
+  bash: "$ zsh",
+  shell: "$ zsh",
+  zsh: "$ zsh",
+  powershell: "PS> powershell",
   r: "R",
   julia: "Julia",
   python: "Python",

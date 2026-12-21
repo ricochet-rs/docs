@@ -409,6 +409,17 @@ const legal = [
         padding: 0 24px;
       }
 
+      /* Run the top bar's bottom border to both window edges, like cloud.ricochet.rs */
+      .header::after {
+        content: "";
+        position: absolute;
+        inset: auto 0 -1px;
+        height: 1px;
+        background-color: var(--border);
+        box-shadow: 0 0 0 100vmax var(--border);
+        clip-path: inset(0 -100vmax);
+      }
+
       /* Clear only the top footer row on wide screens */
       .site-footer {
         padding-bottom: 64px;

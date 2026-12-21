@@ -47,6 +47,28 @@ Inside the instance, [user roles](/dev/user/managing-content/0-user-roles/) and 
 
 Existing accounts, roles, and content ownership are not migrated when you switch providers.
 
+## Changing identity providers
+
+It is possible to switch identity providers on a live ricochet instance.
+However, users are tied to their identity provider's ID.
+As such, new user sign-in will receive the server's default role.
+Notably, this is an issue if no one is able to promote new users to admin.
+
+It is possible to make your new account an admin from the cloud portal:
+
+<Steps>
+
+1. Sign in to the instance once with your new provider.
+
+2. Open the instance's **Authentication** tab in the cloud portal and select **Show accounts** under **Admin access**.
+
+3. Find your new account.
+    The ID under each email shows which provider the account comes from.
+
+4. Select **Make Admin** and confirm.
+
+</Steps>
+
 ## Restore managed sign-in
 
 Select **Managed Ricochet sign-in** in the **Authentication** dialog and save.

@@ -1,6 +1,6 @@
 ---
 title: v0.13.0
-docs: release notes for Ricochet v0.13.0
+description: Security fixes for file access, role checks, and OIDC redirects, plus a maximum bundle size.
 slug: releases/v0.13.0
 tableOfContents: false
 template: splash
@@ -10,7 +10,7 @@ template: splash
 
 ### Security
 
-- Thumbnail serving and tar unbundling no longer risk giving access to files a user should not see.
+- Thumbnail serving and bundle extraction no longer risk giving access to files a user should not see.
 - Some API endpoints now check server roles correctly.
 - OIDC redirect URIs are now checked to block redirect attacks.
 

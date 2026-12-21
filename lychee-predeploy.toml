@@ -18,6 +18,8 @@ exclude = [
     "https://docs\\.ricochet\\.rs/v\\d+-\\d+/.*",
     # Hashed asset self-references in the .md twins won't resolve until deployed
     "https://docs\\.ricochet\\.rs/_astro/.*",
+    # Starlight edit links redirect to the GitHub login and get rate limited
+    "https://github\\.com/ricochet-rs/docs/edit/.*",
 ]
 
 # llms-full.txt is plain text, so lychee extracts placeholder URLs from its code examples

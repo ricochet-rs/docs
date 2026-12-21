@@ -77,9 +77,24 @@ On Kubernetes, one fingerprint covers the whole cluster, so ricochet keeps its l
 A license covers the number of apps and tasks you bought.
 Once they are all in use, deploying a new app or task fails with a message that names the limit.
 Redeploying existing content keeps working.
+If you have more tasks than your license covers, for example after removing tasks from it, no task runs until you delete some or add more.
 To raise a limit, open the license in the [license portal](/dev/admin/pricing/2-license-portal/) and select **Change features**.
+
+### Task Trial
+
+For two weeks after a license is issued, it runs any number of tasks.
+The license portal shows the end date under **Tasks**.
+After that, the license runs only as many tasks as it covers, so add tasks to it to keep running more.
 
 ## When a License Ends
 
 When a license expires or its subscription is canceled, ricochet keeps running as the [Community Edition](/dev/admin/pricing/5-community-edition/).
-Features and limits beyond the Community Edition stop applying within the hour.
+Licensed features such as audit logging are immediately disabled.
+
+- Private apps and tasks cannot be modified.
+- Git-based items cannot be modified, and Git-based tasks cannot be run, when there are more than the allotted 3 allowed by the community edition.
+
+Private apps continue to work and private tasks continue to run on their provided cron schedule.
+
+It is possible to remove collaborators, reduce access, or make items public or internal as well as delete the items themselves.
+Renew your license to regain full functionality.

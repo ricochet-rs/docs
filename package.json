@@ -27,7 +27,7 @@
     "canvaskit-wasm": "^0.42.0",
     "mermaid": "^13.0.0",
     "pagefind": "^1.6.0",
-    "posthog-js": "^1.464.2",
+    "posthog-js": "^1.466.2",
     "rehype-figure": "^1.0.1",
     "rehype-mermaid": "^3.0.0",
     "sharp": "^0.35.6",
@@ -38,7 +38,7 @@
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
-    "playwright": "^1.66.0",
+    "playwright": "^1.66.1",
     "prettier": "^3.10.3",
     "prettier-plugin-astro": "^1.1.2"
   }

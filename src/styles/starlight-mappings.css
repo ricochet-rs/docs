@@ -39,6 +39,13 @@
   --sl-sidebar-width: 260px;
 }
 
+/* Keep the text further from the sidebar and table of contents borders */
+@media (min-width: 64em) {
+  :root {
+    --sl-content-pad-x: 32px;
+  }
+}
+
 /* Starlight variable mappings - Dark mode */
 :root[data-theme="dark"] {
   --sl-color-white: var(--foreground);

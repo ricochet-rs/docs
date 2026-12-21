@@ -1,6 +1,8 @@
 ---
 // Custom SidebarSublist that renders backticks in labels as inline code
 import type { SidebarEntry } from "@astrojs/starlight/utils/navigation";
+import SidebarRestorePoint from "@astrojs/starlight/components/SidebarRestorePoint.astro";
+import caretRight from "@phosphor-icons/core/regular/caret-right.svg?raw";
 import { parseBackticks } from "../utils/parseBackticks";
 
 interface Props {
@@ -28,15 +30,19 @@ const { sublist, nested } = Astro.props;
           />
         </a>
       ) : (
-        <>
-          <span
-            class="group-label"
-            set:html={parseBackticks(entry.label)
-              .map((p) => (p.isCode ? `<code>${p.text}</code>` : p.text))
-              .join("")}
-          />
+        <details open={!entry.collapsed}>
+          <summary>
+            <span
+              class="group-label"
+              set:html={parseBackticks(entry.label)
+                .map((p) => (p.isCode ? `<code>${p.text}</code>` : p.text))
+                .join("")}
+            />
+            <span class="caret" aria-hidden="true" set:html={caretRight} />
+          </summary>
+          <SidebarRestorePoint />
           <Astro.self sublist={entry.entries} nested />
-        </>
+        </details>
       )}
     </li>
   ))}
@@ -57,14 +63,47 @@ const { sublist, nested } = Astro.props;
     margin-top: 20px;
   }
 
-  .group-label {
-    display: block;
-    margin-bottom: 6px;
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
     padding-inline: 12px;
-    color: var(--muted-foreground);
+    color: var(--foreground);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .group-label {
     font-family: var(--font-mono);
-    font-size: 12px;
-    line-height: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 24px;
+  }
+
+  .caret {
+    display: flex;
+    flex-shrink: 0;
+    width: 14px;
+    height: 14px;
+    transition: transform 0.2s ease-in-out;
+  }
+
+  .caret :global(svg) {
+    width: 100%;
+    height: 100%;
+  }
+
+  [open] > summary .caret {
+    transform: rotate(90deg);
+  }
+
+  details > ul {
+    margin-top: 6px;
   }
 
   a {

@@ -160,6 +160,44 @@ test("includes single-segment paths that don't shadow root content", () => {
   }
 });
 
+test("redirects a retired release's pages to latest", () => {
+  const { root, cleanup } = makeFixture({
+    files: { "latest/user/quickstart.mdx": "" },
+  });
+  try {
+    const redirects = generateLatestVersionRedirects(root, "v0-7", ["v0-1"]);
+    expect(redirects["/v0-1/user/quickstart"]).toBe("/latest/user/quickstart/");
+  } finally {
+    cleanup();
+  }
+});
+
+test("redirects a retired release's root to latest", () => {
+  const { root, cleanup } = makeFixture({
+    files: { "latest/index.mdx": "" },
+  });
+  try {
+    const redirects = generateLatestVersionRedirects(root, "v0-7", ["v0-1"]);
+    expect(redirects["/v0-1"]).toBe("/latest/");
+  } finally {
+    cleanup();
+  }
+});
+
+test("throws when a retired release has its own content directory", () => {
+  const { root, cleanup } = makeFixture({
+    dirs: ["v0-1"],
+    files: { "latest/admin/foo.mdx": "" },
+  });
+  try {
+    expect(() =>
+      generateLatestVersionRedirects(root, "v0-7", ["v0-1"]),
+    ).toThrow(/v0-1 has its own content directory/);
+  } finally {
+    cleanup();
+  }
+});
+
 test("throws when the latest release has its own content directory", () => {
   const { root, cleanup } = makeFixture({
     dirs: ["v0-7"],

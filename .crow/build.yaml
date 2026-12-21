@@ -55,7 +55,7 @@ steps:
           path: scaleway/storage/releases
           key: secret_access_key
     commands:
-      - rclone copy dist/ scw:ricochet-docs --checksum --transfers 16 --fast-list --retries 3
+      - rclone sync dist/ scw:ricochet-docs --checksum --transfers 16 --fast-list --retries 3
     when:
       - event: manual
       - event: push

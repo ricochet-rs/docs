@@ -1,72 +1,226 @@
 ---
-const { hasSidebar } = Astro.locals.starlightRoute;
-
-import LanguageSelect from "virtual:starlight/components/LanguageSelect";
+import config from "virtual:starlight/user-config";
 import Search from "virtual:starlight/components/Search";
 import SiteTitle from "virtual:starlight/components/SiteTitle";
-import SocialIcons from "virtual:starlight/components/SocialIcons";
 import ThemeSelect from "virtual:starlight/components/ThemeSelect";
+import VersionSelect from "./VersionSelect.astro";
+import discordLogo from "@phosphor-icons/core/regular/discord-logo.svg?raw";
+import githubLogo from "@phosphor-icons/core/regular/github-logo.svg?raw";
+import list from "@phosphor-icons/core/regular/list.svg?raw";
+import magnifyingGlassUrl from "@phosphor-icons/core/regular/magnifying-glass.svg?url";
+import matrixLogo from "@phosphor-icons/core/regular/matrix-logo.svg?raw";
+import x from "@phosphor-icons/core/regular/x.svg?raw";
 
-import options from "virtual:starlight-theme-nova/user-config";
-import MobileMenuToggle from "starlight-theme-nova/components/MobileMenuToggle.astro";
-
-const nav = options.nav ?? [];
-
-function getText(value: string | Record<string, string>): string {
-  if (typeof value === "string") return value;
-  const { lang } = Astro.locals.starlightRoute;
-  return value[lang] ?? value["root"] ?? Object.values(value)[0] ?? "";
-}
+// Order these as you want them in the top bar
+const socialIcons: Record<string, string> = {
+  github: githubLogo,
+  discord: discordLogo,
+  matrix: matrixLogo,
+};
+const social = Object.keys(socialIcons).flatMap((icon) =>
+  (config.social ?? []).filter((link) => link.icon === icon),
+);
 ---
 
-<div class="box-border flex h-full items-center gap-2">
-  <div class:list={["-m-3 p-3", "flex min-w-0"]}>
-    <SiteTitle />
+<div class="header-bar">
+  <SiteTitle />
+  <div class="version print:hidden">
+    <VersionSelect />
   </div>
-  <nav class="flex flex-1 flex-row gap-4 overflow-x-auto py-3 pr-4 pl-4 text-sm font-medium max-md:**:hidden xl:gap-6 xl:pl-6">
-    {nav.map((item) => (
-      <a
-        class="-m-1.5 rounded-md p-1.5 text-(--sl-color-gray-3) no-underline hover:text-(--sl-color-white) focus-visible:outline-offset-0"
-        href={getText(item.href)}
-      >
-        {getText(item.label)}
-      </a>
-    ))}
+  <nav class="links print:hidden" aria-label="Site">
+    <a href="/releases/">Release Notes</a>
+    <a href="https://try.ricochet.rs/api/docs">API reference</a>
   </nav>
-  <div class="flex md:max-w-60 md:flex-1 print:hidden">
+  <div class="spacer"></div>
+  <div
+    class="search print:hidden"
+    style={`--search-icon: url("${magnifyingGlassUrl}")`}
+  >
     <Search />
   </div>
-  <div class="hidden items-center gap-2 md:flex print:hidden">
-    <SocialIcons />
-    <LanguageSelect />
+  <div class="icons print:hidden">
+    {social.map((link) => (
+      <a
+        class="icon-button social"
+        href={link.href}
+        aria-label={link.label}
+        title={link.label}
+        set:html={socialIcons[link.icon]}
+      />
+    ))}
     <ThemeSelect />
   </div>
-  {hasSidebar && (
-    <div class="flex items-center gap-2 md:hidden print:hidden">
-      <a
-        href="/releases/"
-        class="flex size-8 rounded-md p-2 text-(--sl-color-text) transition hover:bg-gray-400/30 focus-visible:outline-offset-1 active:scale-90"
-        aria-label="Release Notes"
-        title="Release Notes"
-      >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="16"
-          height="16"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        >
-          <path d="M15 21h-9a2 2 0 0 1-2-2v-14a2 2 0 0 1 2-2h8l6 6v10a2 2 0 0 1-2 2z" />
-          <path d="M14 2v6h6" />
-          <path d="M12 18v-6" />
-          <path d="M9.5 15.5 12 13l2.5 2.5" />
-        </svg>
-      </a>
-      <MobileMenuToggle />
-    </div>
-  )}
+  <button
+    type="button"
+    class="menu-button print:hidden"
+    popovertarget="starlight__sidebar"
+    aria-label={Astro.locals.t("menuButton.accessibleLabel")}
+  >
+    <span class="open-menu" aria-hidden="true" set:html={list} />
+    <span class="close-menu" aria-hidden="true" set:html={x} />
+  </button>
 </div>
+
+<style>
+  @layer starlight.core {
+    .header-bar {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      height: 100%;
+    }
+
+    .search {
+      width: 400px;
+      min-width: 0;
+    }
+
+    .search :global(button[data-open-modal]) {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      height: 36px;
+      padding: 0 8px 0 12px;
+      border: 1px solid var(--input);
+      background-color: var(--card);
+      color: var(--placeholder);
+      font-size: 14px;
+    }
+
+    .search :global(button[data-open-modal]:hover) {
+      border-color: var(--muted-foreground);
+      color: var(--placeholder);
+    }
+
+    /* Swap Starlight's magnifier for the Phosphor one */
+    .search :global(button[data-open-modal] > svg) {
+      display: none;
+    }
+
+    .search :global(button[data-open-modal])::before {
+      content: "";
+      flex-shrink: 0;
+      width: 16px;
+      height: 16px;
+      background-color: var(--muted-foreground);
+      mask: var(--search-icon) center / contain no-repeat;
+    }
+
+    .search :global(button[data-open-modal] > kbd) {
+      margin-inline-start: auto;
+      padding: 2px 6px;
+      background-color: var(--surface-strong);
+      color: var(--muted-foreground);
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    .search :global(button[data-open-modal] > kbd kbd) {
+      padding: 0;
+      border: 0;
+      background: none;
+      font: inherit;
+    }
+
+    .spacer {
+      flex: 1;
+    }
+
+    .links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .links a {
+      color: var(--muted-foreground);
+      font-size: 14px;
+      font-weight: 400;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .links a:hover {
+      color: var(--foreground);
+    }
+
+    .icons {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      padding: 7px;
+      color: var(--muted-foreground);
+    }
+
+    .icon-button:hover {
+      color: var(--foreground);
+    }
+
+    .icon-button :global(svg) {
+      width: 18px;
+      height: 18px;
+    }
+
+    .menu-button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      padding: 8px;
+      border: 1px solid var(--input);
+      background: none;
+      color: var(--foreground);
+      cursor: pointer;
+    }
+
+    .menu-button span,
+    .menu-button :global(svg) {
+      display: flex;
+      width: 18px;
+      height: 18px;
+    }
+
+    :global(body:has(#starlight__sidebar:popover-open)) .open-menu,
+    :global(body:not(:has(#starlight__sidebar:popover-open))) .close-menu {
+      display: none;
+    }
+
+    @media (max-width: 63.99em) {
+      .search,
+      .links,
+      .social {
+        display: none;
+      }
+      .header-bar {
+        gap: 12px;
+      }
+    }
+
+    @media (max-width: 39.99em) {
+      .version {
+        display: none;
+      }
+    }
+
+    @media (min-width: 64em) {
+      .menu-button {
+        display: none;
+      }
+    }
+  }
+
+  /* Override Starlight's unlayered 22rem cap on the search button outside the layer */
+  .search :global(button[data-open-modal]) {
+    max-width: none;
+  }
+</style>

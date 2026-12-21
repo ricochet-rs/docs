@@ -1,0 +1,469 @@
+---
+import config from "virtual:starlight/user-config";
+import VersionSelect from "./VersionSelect.astro";
+import rabbit from "../assets/ricochet-rabbit.svg?raw";
+import discordLogo from "@phosphor-icons/core/regular/discord-logo.svg?raw";
+import githubLogo from "@phosphor-icons/core/regular/github-logo.svg?raw";
+import magnifyingGlass from "@phosphor-icons/core/regular/magnifying-glass.svg?raw";
+import matrixLogo from "@phosphor-icons/core/regular/matrix-logo.svg?raw";
+
+const { hasSidebar } = Astro.locals.starlightRoute;
+
+const socialIcons: Record<string, string> = {
+  discord: discordLogo,
+  matrix: matrixLogo,
+  github: githubLogo,
+};
+const social = (config.social ?? []).filter((link) => link.icon in socialIcons);
+const github = social.find((link) => link.icon === "github");
+
+const footerLinks = [
+  { label: "ricochet.rs", href: "https://ricochet.rs" },
+  { label: "Release notes", href: "/releases/" },
+  { label: "API reference", href: "https://try.ricochet.rs/api/docs" },
+];
+
+const legal = [
+  { title: "Privacy Policy", href: "https://ricochet.rs/legal/privacy" },
+  { title: "Terms and Conditions", href: "https://ricochet.rs/legal/terms" },
+  { title: "Refund Policy", href: "https://ricochet.rs/legal/refund" },
+];
+---
+
+<div class="page">
+  <header class="header">
+    <slot name="header" />
+  </header>
+  <div class:list={["page-body", { "has-sidebar": hasSidebar }]}>
+    <nav
+      class="sidebar print:hidden"
+      aria-label={Astro.locals.t("sidebarNav.accessibleLabel")}
+    >
+      <script>
+        // Make the sidebar a popover menu below 64em and a plain column above it
+        class StarlightSidebarPane extends HTMLElement {
+          constructor() {
+            super();
+            const desktopMediaQuery = matchMedia("(min-width: 64em)");
+            const resetPopoverAttribute = () => {
+              this.popover = desktopMediaQuery.matches ? null : "auto";
+            };
+            resetPopoverAttribute();
+            desktopMediaQuery.addEventListener("change", resetPopoverAttribute);
+            this.addEventListener("toggle", (event) => {
+              const shouldTrap = (event as ToggleEvent).newState === "open";
+              document
+                .querySelectorAll<HTMLElement>(
+                  ".main-frame, .site-footer, .sl-skip-link",
+                )
+                .forEach((el) => el.toggleAttribute("inert", shouldTrap));
+            });
+          }
+        }
+        customElements.define("sl-sidebar-pane", StarlightSidebarPane);
+
+        // Open the top bar's search dialog from any other search button
+        document
+          .querySelectorAll<HTMLButtonElement>("[data-open-search]")
+          .forEach((button) =>
+            button.addEventListener("click", (event) => {
+              event.stopPropagation();
+              const menu = document.getElementById("starlight__sidebar");
+              if (menu?.matches(":popover-open")) menu.hidePopover();
+              document
+                .querySelector<HTMLButtonElement>(
+                  "site-search button[data-open-modal]",
+                )
+                ?.click();
+            }),
+          );
+      </script>
+      <sl-sidebar-pane popover="" id="starlight__sidebar" class="sidebar-pane">
+        <div class="sidebar-content">
+          <div class="menu-only">
+            <button type="button" class="menu-search" data-open-search>
+              <span
+                class="icon"
+                aria-hidden="true"
+                set:html={magnifyingGlass}
+              />
+              <span>{Astro.locals.t("search.label")}</span>
+            </button>
+            <ul class="menu-links">
+              <li>
+                <a href="/releases/">Release Notes</a>
+              </li>
+              <li>
+                <a href="https://try.ricochet.rs/api/docs">API reference</a>
+              </li>
+              {github && (
+                <li>
+                  <a href={github.href}>{github.label}</a>
+                </li>
+              )}
+            </ul>
+            <div class="menu-version">
+              <VersionSelect />
+            </div>
+          </div>
+          {hasSidebar && <slot name="sidebar" />}
+        </div>
+      </sl-sidebar-pane>
+    </nav>
+    <div class="main-frame">
+      <slot />
+    </div>
+  </div>
+  <footer class="site-footer print:hidden">
+    <div class="footer-row">
+      <div class="footer-brand">
+        <span class="rabbit" aria-hidden="true" set:html={rabbit} />
+        <span class="wordmark" translate="no">
+          ricochet
+        </span>
+        <span class="tagline">The data science deployment platform.</span>
+      </div>
+      <div class="footer-links">
+        {footerLinks.map((link) => (
+          <a href={link.href}>{link.label}</a>
+        ))}
+        <span class="divider" aria-hidden="true" />
+        <div class="footer-social">
+          {social.map((link) => (
+            <a
+              class="footer-icon"
+              href={link.href}
+              aria-label={link.label}
+              title={link.label}
+              set:html={socialIcons[link.icon]}
+            />
+          ))}
+        </div>
+      </div>
+    </div>
+    <nav class="legal" aria-label="Legal">
+      {legal.map((item) => (
+        <a href={item.href}>{item.title}</a>
+      ))}
+      <button type="button" data-consent-reset>
+        Cookie settings
+      </button>
+    </nav>
+  </footer>
+</div>
+
+<style>
+  @layer starlight.core {
+    .page {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      background-color: var(--background);
+    }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: var(--sl-z-index-navbar);
+      height: var(--sl-nav-height);
+      padding: 0 16px;
+      border-bottom: 1px solid var(--border);
+      background-color: var(--background);
+    }
+
+    .page-body {
+      flex: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .main-frame {
+      min-width: 0;
+    }
+
+    .sidebar-pane {
+      /* Reset the user agent's popover styles */
+      border: unset;
+      padding: unset;
+      margin: 0;
+      height: unset;
+      color: unset;
+
+      position: fixed;
+      z-index: var(--sl-z-index-menu);
+      inset-block: var(--sl-nav-height) 0;
+      inset-inline: 0;
+      width: 100%;
+      background-color: var(--background);
+      overflow-y: auto;
+      scrollbar-gutter: stable;
+    }
+
+    .sidebar-content {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      min-height: max-content;
+      padding: 24px 16px;
+    }
+
+    .menu-only {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .menu-only:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .menu-search {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      height: 40px;
+      padding: 0 12px;
+      border: 1px solid var(--input);
+      background-color: var(--card);
+      color: var(--placeholder);
+      font: inherit;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .menu-search .icon {
+      display: flex;
+      width: 16px;
+      height: 16px;
+      color: var(--muted-foreground);
+    }
+
+    .menu-links {
+      display: flex;
+      flex-direction: column;
+      list-style: none;
+      padding: 0;
+    }
+
+    .menu-links a {
+      display: flex;
+      align-items: center;
+      min-height: 36px;
+      color: var(--muted-foreground);
+      font-size: 15px;
+      font-weight: 400;
+      text-decoration: none;
+    }
+
+    .menu-links a:hover {
+      color: var(--foreground);
+    }
+
+    .menu-version {
+      align-self: flex-start;
+    }
+
+    .site-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      /* Leave room below the footer content for the scroll-to-top button */
+      padding: 28px 24px 100px;
+      border-top: 1px solid var(--border);
+      font-size: 14px;
+    }
+
+    .footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 24px;
+    }
+
+    .footer-brand {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 8px;
+      color: var(--foreground);
+    }
+
+    .footer-brand .rabbit {
+      display: flex;
+      width: 20px;
+      height: 20px;
+    }
+
+    .rabbit :global(svg) {
+      width: 100%;
+      height: 100%;
+    }
+
+    .wordmark {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .tagline {
+      margin-inline-start: 4px;
+      color: var(--muted-foreground);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 28px;
+      margin-inline-start: auto;
+    }
+
+    .footer-links a {
+      color: var(--muted-foreground);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--foreground);
+    }
+
+    .divider {
+      width: 1px;
+      height: 20px;
+      background-color: var(--border);
+    }
+
+    .footer-social {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .footer-links .footer-icon {
+      display: flex;
+      width: 18px;
+      height: 18px;
+      color: var(--muted-foreground);
+    }
+
+    .footer-icon :global(svg) {
+      width: 100%;
+      height: 100%;
+    }
+
+    .legal {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 16px;
+      font-size: 12px;
+    }
+
+    .legal a,
+    .legal button {
+      padding: 0;
+      border: 0;
+      background: none;
+      font: inherit;
+      color: var(--muted-foreground);
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .legal a:hover,
+    .legal button:hover {
+      color: var(--foreground);
+    }
+
+    @media (max-width: 39.99em) {
+      .footer-links {
+        margin-inline-start: 0;
+      }
+
+      /* Put the social icons on their own row */
+      .divider {
+        display: none;
+      }
+
+      .footer-social {
+        flex-basis: 100%;
+      }
+    }
+
+    @media (min-width: 40em) {
+      .menu-version {
+        display: none;
+      }
+    }
+
+    @media (min-width: 64em) {
+      .page {
+        width: min(1400px, 100%);
+        margin-inline: auto;
+        border-inline: 1px solid var(--border);
+      }
+
+      .header {
+        padding: 0 24px;
+      }
+
+      /* Run the top bar's bottom border to both window edges, like cloud.ricochet.rs */
+      .header::after {
+        content: "";
+        position: absolute;
+        inset: auto 0 -1px;
+        height: 1px;
+        background-color: var(--border);
+        box-shadow: 0 0 0 100vmax var(--border);
+        clip-path: inset(0 -100vmax);
+      }
+
+      /* Clear only the top footer row on wide screens */
+      .site-footer {
+        padding-bottom: 64px;
+      }
+
+      .page-body.has-sidebar {
+        grid-template-columns: var(--sl-sidebar-width) minmax(0, 1fr);
+      }
+
+      .sidebar {
+        display: none;
+      }
+
+      .has-sidebar .sidebar {
+        display: block;
+        border-inline-end: 1px solid var(--border);
+      }
+
+      .sidebar-pane {
+        display: block;
+        position: sticky;
+        top: var(--sl-nav-height);
+        inset: auto;
+        width: auto;
+        height: calc(100vh - var(--sl-nav-height));
+      }
+
+      .menu-only {
+        display: none;
+      }
+    }
+  }
+</style>
+
+<style is:global>
+  @layer starlight.core {
+    body:has(#starlight__sidebar:popover-open) {
+      overflow: hidden;
+    }
+
+    @media (min-width: 64em) {
+      body:has(#starlight__sidebar:popover-open) {
+        overflow: auto;
+      }
+    }
+  }
+</style>

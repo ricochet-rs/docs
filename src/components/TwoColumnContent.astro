@@ -1,0 +1,62 @@
+<div class="two-column">
+  {Astro.locals.starlightRoute.toc && (
+    <aside class="right-sidebar-container print:hidden">
+      <div class="right-sidebar">
+        <slot name="right-sidebar" />
+      </div>
+    </aside>
+  )}
+  <div class="main-pane">
+    <slot />
+  </div>
+</div>
+
+<style>
+  @layer starlight.core {
+    .main-pane {
+      isolation: isolate;
+    }
+
+    /* Keep the mobile "On this page" bar under the top bar below 72rem */
+    .right-sidebar-container {
+      position: sticky;
+      top: var(--sl-nav-height);
+      z-index: var(--sl-z-index-toc);
+    }
+
+    .right-sidebar-container :global(mobile-starlight-toc nav) {
+      position: static;
+      background-color: var(--background);
+      border-top: 0;
+    }
+
+    @media (min-width: 72rem) {
+      .two-column {
+        display: flex;
+      }
+
+      .right-sidebar-container {
+        order: 2;
+        flex-shrink: 0;
+        align-self: stretch;
+        position: static;
+        width: 210px;
+        border-inline-start: 1px solid var(--border);
+      }
+
+      .right-sidebar {
+        position: sticky;
+        top: var(--sl-nav-height);
+        max-height: calc(100vh - var(--sl-nav-height));
+        overflow-y: auto;
+        scrollbar-width: none;
+      }
+
+      .main-pane {
+        order: 1;
+        flex: 1;
+        min-width: 0;
+      }
+    }
+  }
+</style>

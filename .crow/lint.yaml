@@ -19,11 +19,11 @@ cache:
 
 steps:
   editor-config:
-    image: reg.ricochet.rs/docker.io/mstruebing/editorconfig-checker:4.0.2
+    image: reg.ricochet.rs/docker.io/mstruebing/editorconfig-checker:4.1.0
     depends_on: []
 
   prettier:
-    image: reg.ricochet.rs/docker.io/oven/bun:1.4
+    image: reg.ricochet.rs/docker.io/oven/bun:1.5
     environment:
       BUN_INSTALL_CACHE_DIR: ${CI_WORKSPACE}/.cache/bun
     commands:
@@ -32,7 +32,7 @@ steps:
     depends_on: []
 
   readability:
-    image: reg.ricochet.rs/docker.io/oven/bun:1.4
+    image: reg.ricochet.rs/docker.io/oven/bun:1.5
     commands:
       - bun run scripts/readability.mjs
     depends_on: []

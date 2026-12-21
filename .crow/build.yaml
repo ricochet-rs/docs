@@ -17,7 +17,7 @@ cache:
 
 steps:
   - name: Build
-    image: reg.ricochet.rs/docker.io/oven/bun:1.4
+    image: reg.ricochet.rs/docker.io/oven/bun:1.5
     environment:
       BUN_INSTALL_CACHE_DIR: ${CI_WORKSPACE}/.cache/bun
     commands:

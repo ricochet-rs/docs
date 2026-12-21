@@ -1,6 +1,7 @@
 import { defineRouteMiddleware } from "@astrojs/starlight/route-data";
 import { getCollection } from "astro:content";
 import { ogImagePath } from "./utils/ogImage";
+import { MOVED_PAGES } from "../scripts/latest-version-redirects.mjs";
 
 // Old releases point search engines at their `/latest/` equivalent, and pages without one are not indexed.
 const OLD_RELEASE = /^v\d+-\d+(?:\/|$)/;
@@ -31,7 +32,10 @@ export const onRequest = defineRouteMiddleware(async (context) => {
   const isDev = /^dev(?:\/|$)/.test(entry.id);
   if (!isDev && !OLD_RELEASE.test(entry.id)) return;
 
-  const latestId = entry.id.replace(/^[^/]+/, "latest");
+  const movedPath = MOVED_PAGES[entry.id.replace(/^[^/]+\//, "")];
+  const latestId = movedPath
+    ? `latest/${movedPath}`
+    : entry.id.replace(/^[^/]+/, "latest");
   const canonical = head.find(
     ({ tag, attrs }) => tag === "link" && attrs?.rel === "canonical",
   );

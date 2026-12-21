@@ -4,6 +4,14 @@ import { dirname, join, relative, sep } from "node:path";
 
 const LATEST = "latest";
 
+// Old page paths in a release, mapped to the paths we moved them to in `latest/`
+/** @type {Record<string, string>} */
+export const MOVED_PAGES = {
+  "admin/configuration/2-user-roles": "user/managing-content/0-user-roles",
+  "admin/technical/dependency-installation":
+    "user/deployment/8-dependency-management",
+};
+
 function* walkPages(dir, baseDir = dir) {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
     const fullPath = join(dir, entry.name);
@@ -16,24 +24,36 @@ function* walkPages(dir, baseDir = dir) {
 }
 
 // `latestRelease` is the version slug, such as `v0-24`, that `latest/` holds.
-export function generateLatestVersionRedirects(contentDir, latestRelease) {
-  if (existsSync(join(contentDir, latestRelease))) {
-    throw new Error(
-      `${latestRelease} has its own content directory, so it is not the release in ${LATEST}/`,
-    );
+// `retiredReleases` are the version slugs, such as `v0-1`, that we no longer build.
+export function generateLatestVersionRedirects(
+  contentDir,
+  latestRelease,
+  retiredReleases = [],
+) {
+  const releases = [latestRelease, ...retiredReleases];
+  for (const release of releases) {
+    if (existsSync(join(contentDir, release))) {
+      throw new Error(
+        `${release} has its own content directory, so redirects to ${LATEST}/ would overwrite its pages`,
+      );
+    }
   }
   const versionDir = join(contentDir, LATEST);
   const redirects = {};
   for (const rel of walkPages(versionDir)) {
     const noExt = rel.replace(/\.mdx?$/, "");
     if (noExt === "index") {
-      redirects[`/${latestRelease}`] = `/${LATEST}/`;
+      for (const release of releases) {
+        redirects[`/${release}`] = `/${LATEST}/`;
+      }
       continue;
     }
     const path = noExt.endsWith("/index")
       ? noExt.slice(0, -"/index".length)
       : noExt;
-    redirects[`/${latestRelease}/${path}`] = `/${LATEST}/${path}/`;
+    for (const release of releases) {
+      redirects[`/${release}/${path}`] = `/${LATEST}/${path}/`;
+    }
     const topSegment = path.split("/")[0];
     if (
       existsSync(join(contentDir, topSegment)) ||
@@ -43,6 +63,11 @@ export function generateLatestVersionRedirects(contentDir, latestRelease) {
       continue;
     }
     redirects[`/${path}`] = `/${LATEST}/${path}/`;
+  }
+  for (const release of retiredReleases) {
+    for (const [oldPath, newPath] of Object.entries(MOVED_PAGES)) {
+      redirects[`/${release}/${oldPath}`] = `/${LATEST}/${newPath}/`;
+    }
   }
   return redirects;
 }
@@ -54,7 +79,6 @@ function renderRedirectHtml(destination) {
     <meta charset="utf-8">
     <meta http-equiv="refresh" content="0; url=${destination}">
     <link rel="canonical" href="${destination}">
-    <meta name="robots" content="noindex">
     <title>Redirecting…</title>
   </head>
   <body>
@@ -64,7 +88,11 @@ function renderRedirectHtml(destination) {
 `;
 }
 
-export function latestVersionRedirectsIntegration(contentDir, latestRelease) {
+export function latestVersionRedirectsIntegration(
+  contentDir,
+  latestRelease,
+  retiredReleases = [],
+) {
   return {
     name: "latest-version-redirects",
     hooks: {
@@ -73,6 +101,7 @@ export function latestVersionRedirectsIntegration(contentDir, latestRelease) {
         const redirects = generateLatestVersionRedirects(
           contentDir,
           latestRelease,
+          retiredReleases,
         );
         for (const [source, destination] of Object.entries(redirects)) {
           // Skip when the destination wasn't built (e.g. draft pages) — a

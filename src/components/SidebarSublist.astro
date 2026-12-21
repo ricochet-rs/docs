@@ -79,9 +79,8 @@ const { sublist, nested } = Astro.props;
   }
 
   .group-label {
-    font-family: var(--font-mono);
-    font-size: 13px;
-    font-weight: 600;
+    font-size: 15px;
+    font-weight: 500;
     line-height: 24px;
   }
 
@@ -125,10 +124,8 @@ const { sublist, nested } = Astro.props;
   [aria-current="page"],
   [aria-current="page"]:hover,
   [aria-current="page"]:focus-visible {
-    padding-inline-start: 10px;
-    border-inline-start: 2px solid var(--primary);
-    background-color: var(--primary-soft);
-    color: var(--foreground);
+    background-color: var(--sidebar-primary);
+    color: var(--sidebar-primary-foreground);
     font-weight: 600;
   }
 

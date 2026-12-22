@@ -6,10 +6,11 @@ import { Steps } from "@astrojs/starlight/components";
 
 Read secrets from HashiCorp Vault, OpenBao or Azure Key Vault into the environment variables of your apps and tasks.
 Ricochet reads each value when it starts your app or runs your task, and never stores it.
+You can also use an integration to install R and Python packages from a [private package repository](#private-package-repositories).
 
 <Steps>
 
-1. Open **Integrations**, select **New integration**, and choose **HashiCorp Vault / OpenBao** or **Azure Key Vault** as the **Secret store**.
+1. Open **Integrations**, select **New integration**, and choose **HashiCorp Vault / OpenBao** or **Azure Key Vault** as the **Type**.
 
 2. Enter the [Vault](#connection-settings) or [Azure Key Vault](#azure-key-vault) settings, then select **Test connection**.
 
@@ -126,6 +127,49 @@ Ricochet reads the latest version each time it starts your app or runs your task
 Keep the latest version enabled, because ricochet cannot read a disabled one.
 Ricochet reads the secret once when you add the variable, so it reports a mistyped name right away.
 
+## Private package repositories
+
+Ricochet can sign in to a private R or Python repository when it installs the packages of your app or task.
+
+<Steps>
+
+1. Open **Integrations**, select **New integration**, and choose **Package repository** as the **Type**.
+
+2. Enter the settings below, then select **Test connection** and **Save**.
+
+3. Select **Access** next to the integration and allow your app or task under **Apps and tasks**.
+
+4. Deploy your app or task.
+
+</Steps>
+
+| Field                   | What to enter                                                                        |
+| ----------------------- | ------------------------------------------------------------------------------------ |
+| **Name**                | A name for the integration, unique among yours                                       |
+| **Repository URL**      | The repository's URL, such as `https://packages.example.com/cran/internal`           |
+| **Username (optional)** | Your username, or nothing if you use an API key and the repository takes `__token__` |
+| **Password or API key** | The password or key, which ricochet stores encrypted                                 |
+
+Ricochet signs in to every package URL that starts with the **Repository URL**.
+It finds these URLs in your `renv.lock` or `uv.lock` and in your [`repositories` settings](/dev/user/deployment/2-ricochet-toml/#repositories-settings), so keep the password out of those files.
+
+Use a read-only key for one repository, because the packages you install can read it while ricochet installs them.
+
+If you are an admin, you can select **Use for every app and task on this server**.
+Nobody then needs to allow single apps and tasks under **Access**.
+
+Ricochet cannot sign in to private Julia registries yet.
+
+### Paquetier
+
+Create an API key in [Paquetier](https://paquetier.com) with the `read` role, and choose your repository as its **Scope**.
+Leave the **Username** empty and enter the URL for your language:
+
+| Language | Repository URL                                       |
+| -------- | ---------------------------------------------------- |
+| R        | `https://paquetier.example.com/cran/<slug>`          |
+| Python   | `https://paquetier.example.com/pypi/<slug>/simple`   |
+
 ## Secret paths
 
 Enter the path relative to the KV mount: `myapp/db` for a secret you see in Vault as `secret/myapp/db`.
@@ -154,6 +198,13 @@ integration = "Analytics Key Vault"
 secrets = [
   { name = "smtp-password", env_var = "SMTP_PASSWORD" },
 ]
+```
+
+A private package repository has no secrets to list, so you enter only its name:
+
+```toml
+[[integrations.package_repository]]
+integration = "Internal packages"
 ```
 
 To read another secret, add it to the file and run `ricochet app settings update`.

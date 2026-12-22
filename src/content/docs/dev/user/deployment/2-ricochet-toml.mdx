@@ -130,6 +130,7 @@ These specify which language the content item is using as well as how the depend
 
 The optional `[repositories]` section lets you override the default package repository sources for your content item.
 This is useful when your packages are hosted on a private registry or a specific mirror.
+If a repository needs a password or an API key, save it as an [integration](/dev/user/deployment/3b-integrations/#private-package-repositories) instead of adding it to the URL.
 
 <Aside type="note">
 Item-level repository overrides are enabled by default.
@@ -183,6 +184,7 @@ max_duration = 7200
 
 For each optional entry, ricochet reads secrets from one of your [integrations](/dev/user/deployment/3b-integrations) into environment variables.
 List a HashiCorp Vault or OpenBao integration under `[[integrations.vault]]` and an Azure Key Vault integration under `[[integrations.azure_key_vault]]`.
+List a private package repository under `[[integrations.package_repository]]` with its `integration` name only, and ricochet signs in to it when it installs your packages.
 
 ```toml
 [[integrations.vault]]

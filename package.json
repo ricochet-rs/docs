@@ -27,7 +27,7 @@
     "canvaskit-wasm": "^0.42.0",
     "mermaid": "^13.0.0",
     "pagefind": "^1.6.0",
-    "posthog-js": "^1.466.2",
+    "posthog-js": "^1.467.2",
     "rehype-figure": "^1.0.1",
     "rehype-mermaid": "^3.0.0",
     "sharp": "^0.35.6",

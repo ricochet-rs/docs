@@ -216,6 +216,16 @@ const social = Object.keys(socialIcons).flatMap((icon) =>
       .menu-button {
         display: none;
       }
+
+      /* Hold a slot for the icons, because the browser can paint the bar before it parses them */
+      .header-bar {
+        display: grid;
+        grid-template-columns: repeat(3, auto) 1fr minmax(0, 400px) 193px;
+      }
+
+      .search {
+        width: auto;
+      }
     }
   }
 

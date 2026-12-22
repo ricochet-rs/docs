@@ -1,0 +1,8 @@
+---
+import Default from "@astrojs/starlight/components/Head.astro";
+import interLatin from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
+---
+
+<Default />
+{/* Preload Inter so the first paint uses it, not a fallback font that reflows when Inter arrives */}
+<link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />

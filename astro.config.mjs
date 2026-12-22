@@ -199,6 +199,7 @@ export default defineConfig({
         // },
       ],
       components: {
+        Head: "./src/components/Head.astro",
         ThemeProvider: "./src/components/ThemeProvider.astro",
         SiteTitle: "./src/components/SiteTitle.astro",
         // Override ToC to wrap long titles

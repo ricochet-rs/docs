@@ -101,8 +101,11 @@ const { sublist, nested } = Astro.props;
     transform: rotate(90deg);
   }
 
+  /* Indent the pages behind a guide line that starts under the group title */
   details > ul {
     margin-top: 6px;
+    margin-inline-start: 12px;
+    border-inline-start: 1px solid var(--border);
   }
 
   a {
@@ -110,7 +113,7 @@ const { sublist, nested } = Astro.props;
     align-items: center;
     min-height: 32px;
     padding: 6px 12px;
-    color: var(--sidebar-foreground);
+    color: var(--muted-foreground);
     font-size: 14px;
     line-height: 20px;
     text-decoration: none;
@@ -118,6 +121,16 @@ const { sublist, nested } = Astro.props;
 
   a:hover,
   a:focus-visible {
+    color: var(--foreground);
+  }
+
+  /* Give a page outside any group the weight of a group title */
+  .top-level > li > a {
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  .top-level > li > a:not([aria-current="page"]) {
     color: var(--foreground);
   }
 

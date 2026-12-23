@@ -1,0 +1,31 @@
+---
+title: CLI v1.6.0
+description: Release notes for Ricochet CLI v1.6.0.
+slug: releases/cli-v1.6.0
+tableOfContents: false
+template: splash
+---
+
+**Released: December 17, 2026**
+
+## Features
+
+### Deploy
+
+- Changed settings in `_ricochet.toml` are now listed in a warning when you redeploy without applying them.
+- With `ricochet deploy --update-settings`, you apply those settings during the redeploy.
+
+### Migrate
+
+- `ricochet migrate shinyapps` is a new command for moving your R and Python apps from shinyapps.io into folders ready for `ricochet deploy`.
+
+### Servers
+
+- A proxy for a single server can now be saved with `ricochet server add --proxy`.
+- SOCKS proxies and the proxy set in your macOS or Windows settings are now supported.
+- A server URL and a nickname are now requested on a fresh install the first time you connect to a server.
+- If you leave the URL empty at that prompt, `https://try.ricochet.rs` is used.
+
+### Updates
+
+- The update check is now done in the background, so you no longer wait for it when you run a command.

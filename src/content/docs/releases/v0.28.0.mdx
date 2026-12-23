@@ -1,0 +1,39 @@
+---
+title: v0.28.0
+description: Release notes for Ricochet v0.28.0.
+slug: releases/v0.28.0
+tableOfContents: false
+template: splash
+---
+
+**Released: December 23, 2026**
+
+### Features
+
+- Consumers create API keys that call apps and APIs. {/* #2064, #2017 */}
+- The server starts without scanning package caches for the environment page. {/* #2036 */}
+- Deploy instructions appear on app and task pages, and the Explore page has an improved interface. {/* #1954 */}
+- Git and content requests go through the server's proxy. {/* #1951 */}
+
+### Enhancements
+
+- Each item's deployment and what it is doing at the moment appear in separate columns. {/* #1901 */}
+
+### Fixes
+
+- A deploy fails right away when the Kubernetes quota has no room for it. {/* #2023 */}
+- An API key works only on the items selected for it. {/* #2016 */}
+- A persistent folder no longer appears inside an app's deployment files. {/* #2046 */}
+- Failure emails no longer repeat the subject. {/* #2038 */}
+
+#### Interface
+
+- Explore and Apps no longer crash when you leave the page while it loads. {/* #2061 */}
+- The page no longer flashes when you sign in or out. {/* #2007 */}
+- App and task pages show correct information after a failed deployment or crash. {/* #2015 */}
+- The default avatar displays at the same size as a photo. {/* #2047 */}
+- The old checkmark clears when you copy another deployment ID. {/* #2037 */}
+
+### Security
+
+- Private static sites require sign-in before they open. {/* #2051 */}

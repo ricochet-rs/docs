@@ -18,11 +18,11 @@ import rehypeTrailingSlash from "./scripts/rehype-trailing-slash.mjs";
 
 // You retire a `v0-N` version, and every older one, by removing it from this list
 const versions = [
-  { slug: "latest", label: "0.27" },
+  { slug: "latest", label: "0.28" },
+  { slug: "v0-27", label: "0.27" },
   { slug: "v0-26", label: "0.26" },
   { slug: "v0-25", label: "0.25" },
   { slug: "v0-24", label: "0.24" },
-  { slug: "v0-23", label: "0.23" },
   { slug: "dev", label: "dev" },
 ];
 const oldestMinor = Math.min(
@@ -71,7 +71,7 @@ export default defineConfig({
     // Redirect every `v0-N` older than the oldest one in `versions` to `/latest/`
     latestVersionRedirectsIntegration(
       "src/content/docs",
-      "v0-27",
+      "v0-28",
       Array.from({ length: oldestMinor - 1 }, (_, i) => `v0-${i + 1}`),
     ),
     // Only `/latest/` and unversioned pages go in the sitemap, since old releases and dev point search engines at `/latest/`
@@ -202,7 +202,7 @@ export default defineConfig({
       // https://github.com/ocavue/starlight-theme-nova
       plugins: [
         starlightVersions({
-          current: { label: "0.27 (latest)", redirect: "root" },
+          current: { label: "0.28 (latest)", redirect: "root" },
           versions,
         }),
         // Registered after `starlight-versions` so it does not warn about overrides it would otherwise replace

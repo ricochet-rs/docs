@@ -10,7 +10,9 @@ template: splash
 
 ### Features
 
-- Consumers create API keys that call apps and APIs. {/* #2064, #2017 */}
+- A new `call` scope is added to API keys which is used to call apps and APIs from an API key.
+  All previously created keys inherit this scope.
+  Use this to limit the capabilities of generated API keys. {/* #2064, #2017 */}
 - Ricochet can now send requests through an [HTTP proxy](/latest/admin/configuration/network/#outbound-proxy) {/* #1951 */}
 
 ### Enhancements

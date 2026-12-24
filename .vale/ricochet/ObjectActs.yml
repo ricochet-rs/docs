@@ -1,0 +1,7 @@
+extends: existence
+message: "An object can't act: '%s'. Name who acts, such as you, or describe the action directly."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(?:keys?|tokens?|apps?|APIs?|files?|pages?|roles?|items?|bundles?|manifests?|settings?|variables?|links?|buttons?|commands?|schedules?|tasks?|secrets?|environments?) (?:that|which) (?:calls?|reach(?:es)?|holds?|carr(?:y|ies)|opens?|refuses?|tells?|knows?|wants?|asks?|decides?|speaks?|talks?|sees?|keeps?|grants?|unlocks?|gives?|lets?)\b'

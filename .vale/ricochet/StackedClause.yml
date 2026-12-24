@@ -1,0 +1,7 @@
+extends: existence
+message: "Stacked clauses: '%s'. Name the action directly, such as 'Call deployed apps and APIs'."
+level: error
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(?:that|which) (?!(?:you|they|it|we|the|a|an|your|their|this|these|those)\b)[a-z]+s? (?:[\w-]+,? ){1,8}(?:you|they) (?:(?:can|could|may|will|have|had|already|do not|cannot) )?[a-z]+(?: to)?(?=[.,;:]|\s*$)'

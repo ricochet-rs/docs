@@ -1,0 +1,34 @@
+---
+title: v0.28.0
+description: Release notes for Ricochet v0.28.0.
+slug: releases/v0.28.0
+tableOfContents: false
+template: splash
+---
+
+**Released: December 23, 2026**
+
+### Features
+
+- A new `call` scope is added to API keys which is used to call apps and APIs from an API key.
+  All previously created keys inherit this scope.
+  Use this to limit the capabilities of generated API keys. {/* #2064, #2017 */}
+- Ricochet can now send requests through an [HTTP proxy](/latest/admin/configuration/network/#outbound-proxy). {/* #1951 */}
+
+### Enhancements
+
+- The UI now provides guidance on how to deploy an item when none are visible. {/* #1954 */}
+- Failure email copy has been slightly modified. {/* #2038 */}
+
+### Fixes
+
+- Deployments fail eagerly when a Kubernetes quota is met. {/* #2023 */}
+- Fixed a bug on Kubernetes where the `persistent` folder was linked at the wrong level. {/* #2046 */}
+- Switches from using LocalStorage to cookies for some important user-state to prevent late UI rendering. {/* #2007 */}
+- App and task pages show correct information after a failed deployment or crash. {/* #2015 */}
+- The default avatar displays at the same size as a photo. {/* #2047 */}
+- Copying a deployment ID clears the checkmark from the previously copied one. {/* #2037 */}
+
+### Security
+
+- We resolved a security issue that affected static content items. {/* #2051 */}

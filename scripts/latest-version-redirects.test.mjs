@@ -211,3 +211,36 @@ test("throws when the latest release has its own content directory", () => {
     cleanup();
   }
 });
+
+test("redirects a moved page's latest and unversioned addresses", () => {
+  const { root, cleanup } = makeFixture({
+    files: { "latest/user/content-items/4-detecting-current-user.mdx": "" },
+  });
+  try {
+    const redirects = generateLatestVersionRedirects(root, "v0-7", ["v0-1"]);
+    const oldPath = "user/managing-content/1b-detecting-current-user";
+    const destination = "/latest/user/content-items/4-detecting-current-user/";
+    expect(redirects[`/latest/${oldPath}`]).toBe(destination);
+    expect(redirects[`/${oldPath}`]).toBe(destination);
+    expect(redirects[`/v0-1/${oldPath}`]).toBe(destination);
+  } finally {
+    cleanup();
+  }
+});
+
+test("keeps a page that exists at a moved page's old address", () => {
+  const oldPath = "user/managing-content/1b-detecting-current-user";
+  const { root, cleanup } = makeFixture({
+    files: {
+      [`latest/${oldPath}.mdx`]: "",
+      "latest/user/content-items/4-detecting-current-user.mdx": "",
+    },
+  });
+  try {
+    const redirects = generateLatestVersionRedirects(root, "v0-7");
+    expect(redirects[`/latest/${oldPath}`]).toBeUndefined();
+    expect(redirects[`/${oldPath}`]).toBe(`/latest/${oldPath}/`);
+  } finally {
+    cleanup();
+  }
+});

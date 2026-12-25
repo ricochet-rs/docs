@@ -4,12 +4,14 @@ import { dirname, join, relative, sep } from "node:path";
 
 const LATEST = "latest";
 
-// Old page paths in a release, mapped to the paths we moved them to in `latest/`
+// Old page paths in a release or in `latest/`, mapped to the paths we moved them to in `latest/`
 /** @type {Record<string, string>} */
 export const MOVED_PAGES = {
   "admin/configuration/2-user-roles": "user/managing-content/0-user-roles",
   "admin/technical/dependency-installation":
     "user/deployment/8-dependency-management",
+  "user/managing-content/1b-detecting-current-user":
+    "user/content-items/4-detecting-current-user",
 };
 
 function* walkPages(dir, baseDir = dir) {
@@ -40,6 +42,7 @@ export function generateLatestVersionRedirects(
   }
   const versionDir = join(contentDir, LATEST);
   const redirects = {};
+  const latestPages = new Set();
   for (const rel of walkPages(versionDir)) {
     const noExt = rel.replace(/\.mdx?$/, "");
     if (noExt === "index") {
@@ -51,6 +54,7 @@ export function generateLatestVersionRedirects(
     const path = noExt.endsWith("/index")
       ? noExt.slice(0, -"/index".length)
       : noExt;
+    latestPages.add(path);
     for (const release of releases) {
       redirects[`/${release}/${path}`] = `/${LATEST}/${path}/`;
     }
@@ -63,6 +67,11 @@ export function generateLatestVersionRedirects(
       continue;
     }
     redirects[`/${path}`] = `/${LATEST}/${path}/`;
+  }
+  for (const [oldPath, newPath] of Object.entries(MOVED_PAGES)) {
+    if (latestPages.has(oldPath) || !latestPages.has(newPath)) continue;
+    redirects[`/${LATEST}/${oldPath}`] = `/${LATEST}/${newPath}/`;
+    redirects[`/${oldPath}`] = `/${LATEST}/${newPath}/`;
   }
   for (const release of retiredReleases) {
     for (const [oldPath, newPath] of Object.entries(MOVED_PAGES)) {

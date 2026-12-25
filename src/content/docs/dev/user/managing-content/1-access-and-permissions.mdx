@@ -33,11 +33,12 @@ Each collaborator has a specific role:
 | Manage collaborators  |  ✅   |  ✅   |   ❌   |     ❌      |    ❌    |
 | Delete item           |  ✅   |  ✅   |   ❌   |     ❌      |    ❌    |
 
-## Calling Items From Scripts
+## Calling deployed APIs
 
-Scripts and other servers call a private or internal API with an API key instead of a browser sign-in.
-Create the key under **Credentials** with **Call apps and APIs** checked.
-Consumers can create these keys too.
+Any API key with the `call` scope can be used to interact with a deployed API or app instead of an interactive browser session.
+
+To create an API key, navigate to **Credentials**.
+Under **API Key Permissions** ensure  **Call apps and APIs** is checked.
 
 Send the key in the `Authorization` header:
 

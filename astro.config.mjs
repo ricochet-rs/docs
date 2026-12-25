@@ -16,6 +16,22 @@ import rehypeMermaid from "rehype-mermaid";
 import rehypeFigure from "rehype-figure";
 import rehypeTrailingSlash from "./scripts/rehype-trailing-slash.mjs";
 
+// You retire a `v0-N` version, and every older one, by removing it from this list
+const versions = [
+  { slug: "latest", label: "0.28" },
+  { slug: "v0-27", label: "0.27" },
+  { slug: "v0-26", label: "0.26" },
+  { slug: "v0-25", label: "0.25" },
+  { slug: "v0-24", label: "0.24" },
+  { slug: "dev", label: "dev" },
+];
+const oldestMinor = Math.min(
+  ...versions.flatMap(({ slug }) => {
+    const match = /^v0-(\d+)$/.exec(slug);
+    return match ? [Number(match[1])] : [];
+  }),
+);
+
 // https://astro.build/config
 export default defineConfig({
   site: "https://docs.ricochet.rs",
@@ -27,7 +43,6 @@ export default defineConfig({
       siteTitle: "ricochet",
       twinPath: "index",
       strip: ["footer", ".expressive-code .copy", ".expressive-code .sr-only"],
-      robots: { extraRules: ["Disallow: /pagefind/"] },
       llmsInclude: (path) => !/^\/(v\d+-\d+|dev)\//.test(path),
       llms: {
         title: "ricochet documentation",
@@ -53,7 +68,12 @@ export default defineConfig({
         ],
       },
     }),
-    latestVersionRedirectsIntegration("src/content/docs", "v0-27"),
+    // Redirect every `v0-N` older than the oldest one in `versions` to `/latest/`
+    latestVersionRedirectsIntegration(
+      "src/content/docs",
+      "v0-28",
+      Array.from({ length: oldestMinor - 1 }, (_, i) => `v0-${i + 1}`),
+    ),
     // Only `/latest/` and unversioned pages go in the sitemap, since old releases and dev point search engines at `/latest/`
     sitemap({
       filter: (page) => !/^\/(v\d+-\d+|dev)\//.test(new URL(page).pathname),
@@ -182,15 +202,8 @@ export default defineConfig({
       // https://github.com/ocavue/starlight-theme-nova
       plugins: [
         starlightVersions({
-          current: { label: "0.27 (latest)", redirect: "root" },
-          versions: [
-            { slug: "latest", label: "0.27" },
-            { slug: "v0-26", label: "0.26" },
-            { slug: "v0-25", label: "0.25" },
-            { slug: "v0-24", label: "0.24" },
-            { slug: "v0-23", label: "0.23" },
-            { slug: "dev", label: "dev" },
-          ],
+          current: { label: "0.28 (latest)", redirect: "root" },
+          versions,
         }),
         // Registered after `starlight-versions` so it does not warn about overrides it would otherwise replace
         {

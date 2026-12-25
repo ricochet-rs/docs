@@ -40,7 +40,7 @@ Any API key with the `call` scope can be used to interact with a deployed API or
 To create an API key, navigate to **Credentials**.
 Under **API Key Permissions** ensure  **Call apps and APIs** is checked.
 
-Send the key in the `Authorization` header:
+To use the API key with a deployed item, include it in the `Authorization` header:
 
 ```bash
 curl -H "Authorization: Key rico_xxxxx" https://ricochet.example.com/app/my-api/predict

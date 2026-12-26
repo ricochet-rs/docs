@@ -91,10 +91,18 @@ After that, the license runs only as many tasks as it covers, so add tasks to it
 When a license expires or its subscription is canceled, ricochet keeps running as the [Community Edition](/dev/admin/pricing/5-community-edition/).
 Licensed features such as audit logging are immediately disabled.
 
-- Private apps and tasks cannot be modified.
-- Git-based items cannot be modified, and Git-based tasks cannot be run, when there are more than the allotted 3 allowed by the community edition.
+For the first 30 days, your apps and tasks keep running, but you can't change these:
 
-Private apps continue to work and private tasks continue to run on their provided cron schedule.
+- Private apps and tasks.
+- Git-based apps and tasks, while you have more than the 3 that the Community Edition allows.
 
-It is possible to remove collaborators, reduce access, or make items public or internal as well as delete the items themselves.
-Renew your license to regain full functionality.
+After 30 days:
+
+- Private apps and tasks stop until you make them internal or external.
+- Git-based tasks stop while you have more than 3 Git-based apps and tasks.
+  Git-based apps keep running, but ricochet doesn't deploy new commits.
+- Nobody can deploy while more than two users have the Admin or Developer role.
+  An admin can change the others to consumers.
+
+You can remove collaborators, reduce access, and delete apps and tasks at any time.
+Nothing is deleted for you, so renew your license to start everything again.

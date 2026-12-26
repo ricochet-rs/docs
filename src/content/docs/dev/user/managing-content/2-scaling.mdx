@@ -73,4 +73,4 @@ Ricochet starts the new version first and sends new visitors to it once it is re
 - The old version stops when its last session ends, or after `drain_timeout` seconds (3600 by default).
 - If the new version fails to start, the old version keeps serving.
 
-On Kubernetes, Ricochet replaces the old pods once the new ones are ready, so `drain_timeout` does not apply and open sessions close within about a minute.
+If your app uses the `recreate` strategy on Kubernetes, its old version stops before the new one starts, so open sessions close.

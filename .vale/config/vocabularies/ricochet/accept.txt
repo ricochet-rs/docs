@@ -39,6 +39,7 @@ monorepo
 OAuth
 OTel
 (?i)png
+Paquetier
 Podman
 Postgres
 Pre

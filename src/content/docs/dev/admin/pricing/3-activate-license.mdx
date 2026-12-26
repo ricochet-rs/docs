@@ -91,16 +91,25 @@ After that, the license runs only as many tasks as it covers, so add tasks to it
 When a license expires or its subscription is canceled, ricochet keeps running as the [Community Edition](/dev/admin/pricing/5-community-edition/).
 Licensed features such as audit logging are immediately disabled.
 
-For the first 30 days, your apps and tasks keep running, but you can't change these:
+You also can't change these until you renew:
 
 - Private apps and tasks.
 - Git-based apps and tasks, while you have more than the 3 that the Community Edition allows.
 
-After 30 days:
+ricochet also stops your private apps and tasks, and your Git-based tasks while you are over that limit.
+How long you have depends on why the license ended:
 
-- Private apps and tasks stop until you make them internal or external.
-- Git-based tasks stop while you have more than 3 Git-based apps and tasks.
-  Git-based apps keep running, but ricochet doesn't deploy new commits.
+| What happened                                              | When ricochet stops them          |
+| ---------------------------------------------------------- | --------------------------------- |
+| Your license expired                                       | 30 days after the expiry date     |
+| ricochet couldn't validate your license for another reason | 30 days after the server started  |
+| Your canceled subscription reached the end of its term     | Immediately                       |
+| You removed `[license]` from the configuration             | When you restart the server       |
+
+From then on:
+
+- You can start a private app or task again by making it internal or external.
+- Your Git-based apps keep running, but ricochet doesn't deploy new commits while you are over the limit.
 - Nobody can deploy while more than two users have the Admin or Developer role.
   An admin can change the others to consumers.
 

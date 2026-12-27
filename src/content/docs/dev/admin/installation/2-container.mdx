@@ -55,6 +55,7 @@ docker volume create ricochet-data
 
 docker run -d \
   --name ricochet-server \
+  --user 0 \
   -p 6188:6188 \
   -v ricochet-data:/var/lib/ricochet/data \
   -v $(pwd)/ricochet-config.toml:/var/lib/ricochet/data/ricochet-config.toml \
@@ -75,6 +76,7 @@ services:
   ricochet-server:
     image: reg.ricochet.rs/ricochet/ricochet-server:<version>-ubuntu
     container_name: ricochet-server
+    user: "0"
     ports:
       - "6188:6188"
     cap_drop:
@@ -113,6 +115,7 @@ We recommend dropping every default capability and adding only what is needed.
 
 | Option                                  | Required               | Purpose                                                                                                                                                                                        |
 | ---------------------------------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `--user 0`                               | always                  | Lets the image prepare the container's cgroup. The server then runs as its usual non-root user. |
 | `--cap-drop=ALL`                         | recommended             | Drops every default capability.
 | `--cap-add=SYS_ADMIN`                    | always                  | Required to mount user and group namespaces. |
 | `--cap-add=SETUID`                       | always                  | Needed to set user IDs for rootless containers. |
@@ -145,19 +148,8 @@ docker rm ricochet-init
 
 ### Memory limits
 
-To enforce each item's memory limit, start the container as root:
-
-```sh
-docker run --user 0 ...
-```
-
-In Docker Compose, set `user: "0"` on the service.
-
-The image then makes the container's cgroup writable for ricochet and starts the server as its usual non-root user.
-This needs `--cap-add=SYS_ADMIN`, which the commands above already grant.
-
-Without `--user 0`, items run without a memory limit and the server logs `per-item memory limits are not enforced` at startup.
-To cap memory anyway, limit the whole container:
+With the commands above, ricochet enforces each item's memory limit.
+To cap memory for the whole server as well, limit the container:
 
 ```sh
 docker run --memory=32g --memory-swap=32g ...

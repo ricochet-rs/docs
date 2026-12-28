@@ -85,8 +85,10 @@ Ricochet finds the Python versions installed on the host machine.
 For the best results, install Python versions with `uv`:
 
 ```sh
-uv python install 3.12
+sudo uv python install 3.12
 ```
+
+On RHEL and AlmaLinux, use the [full path](/dev/admin/installation/1-host/#vendored-dependencies) to `uv`.
 
 When ricochet gets a deployment, it compares the version in `.python-version` with the installed versions and uses the closest match.
 

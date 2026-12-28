@@ -444,7 +444,9 @@ const legal = [
         top: var(--sl-nav-height);
         inset: auto;
         width: auto;
-        height: calc(100vh - var(--sl-nav-height));
+        /* Cap the height rather than fix it, so short pages still fit the footer in the window */
+        height: auto;
+        max-height: calc(100vh - var(--sl-nav-height));
       }
 
       .menu-only {

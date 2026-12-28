@@ -3,7 +3,7 @@
     {
       "label": "Usage",
       "items": [
-        "user/quickstart",
+        { "label": "Get started", "items": ["user/quickstart"] },
         {
           "label": "Content Items",
           "autogenerate": { "directory": "user/content-items" }
@@ -50,7 +50,7 @@
     {
       "label": "Cloud",
       "items": [
-        "cloud/quickstart",
+        { "label": "Get started", "items": ["cloud/quickstart"] },
         {
           "label": "Organizations",
           "autogenerate": { "directory": "cloud/organizations" }

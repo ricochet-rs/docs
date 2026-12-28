@@ -50,7 +50,7 @@
     {
       "label": "Cloud",
       "items": [
-        "cloud/quickstart",
+        { "label": "Get started", "items": ["cloud/quickstart"] },
         {
           "label": "Organizations",
           "autogenerate": { "directory": "cloud/organizations" }

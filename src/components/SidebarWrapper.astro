@@ -13,4 +13,12 @@ const sidebar = Astro.props.sidebar ?? Astro.locals.starlightRoute.sidebar;
 
 <SidebarPersister>
   <SidebarSublist sublist={sidebar} />
+  <script is:inline aria-hidden="true">
+    // Unfold the current page's group when the restored state has it folded
+    document
+      .querySelectorAll(
+        '#starlight__sidebar details:has([aria-current="page"])',
+      )
+      .forEach((group) => (group.open = true));
+  </script>
 </SidebarPersister>

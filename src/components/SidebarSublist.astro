@@ -11,6 +11,11 @@ interface Props {
 }
 
 const { sublist, nested } = Astro.props;
+
+const hasCurrentPage = (entries: SidebarEntry[]): boolean =>
+  entries.some((entry) =>
+    entry.type === "link" ? entry.isCurrent : hasCurrentPage(entry.entries),
+  );
 ---
 
 <ul class:list={{ "top-level": !nested }}>
@@ -30,7 +35,7 @@ const { sublist, nested } = Astro.props;
           />
         </a>
       ) : (
-        <details open={!entry.collapsed}>
+        <details open={hasCurrentPage(entry.entries)}>
           <summary>
             <span
               class="group-label"
@@ -79,7 +84,7 @@ const { sublist, nested } = Astro.props;
   }
 
   .group-label {
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 500;
     line-height: 24px;
   }
@@ -111,10 +116,10 @@ const { sublist, nested } = Astro.props;
   a {
     display: flex;
     align-items: center;
-    min-height: 32px;
-    padding: 6px 12px;
+    min-height: 28px;
+    padding: 4px 12px;
     color: var(--muted-foreground);
-    font-size: 14px;
+    font-size: 13px;
     line-height: 20px;
     text-decoration: none;
   }
@@ -126,7 +131,7 @@ const { sublist, nested } = Astro.props;
 
   /* Give a page outside any group the weight of a group title */
   .top-level > li > a {
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 500;
   }
 

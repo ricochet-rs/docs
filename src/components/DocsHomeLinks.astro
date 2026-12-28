@@ -1,0 +1,288 @@
+---
+import { getCollection } from "astro:content";
+import arrowRight from "@phosphor-icons/core/regular/arrow-right.svg?raw";
+import arrowUpRight from "@phosphor-icons/core/regular/arrow-up-right.svg?raw";
+import butterfly from "@phosphor-icons/core/regular/butterfly.svg?raw";
+import discordLogo from "@phosphor-icons/core/regular/discord-logo.svg?raw";
+import githubLogo from "@phosphor-icons/core/regular/github-logo.svg?raw";
+import matrixLogo from "@phosphor-icons/core/regular/matrix-logo.svg?raw";
+
+// Link to pages in the docs version this home page belongs to, such as `latest` or `dev`
+const version = Astro.url.pathname.split("/")[1];
+
+const paths = [
+  {
+    title: "Use ricochet",
+    links: [
+      ["Quickstart", "user/quickstart"],
+      ["Deploy with the CLI", "user/deployment/1-ricochet-cli"],
+      ["What you can deploy", "user/content-items/1-content-items-overview"],
+      ["Run and schedule tasks", "user/tasks/1-invoke"],
+    ],
+  },
+  {
+    title: "Host it yourself",
+    links: [
+      ["Install the server", "admin/installation/1-host"],
+      ["Configuration", "admin/configuration/0-overview"],
+      ["Licenses and editions", "admin/pricing/1-overview"],
+      ["Technical details", "admin/technical/audit-logging"],
+    ],
+  },
+  {
+    title: "ricochet cloud",
+    links: [
+      ["Cloud quickstart", "cloud/quickstart"],
+      ["Organizations", "cloud/organizations/1-organizations"],
+      ["Instances", "cloud/instances/1-create-an-instance"],
+      ["Billing", "cloud/billing/1-subscription"],
+    ],
+  },
+];
+
+// Show the newest server release, and skip CLI releases such as `cli-v0.8.0`
+const [latestRelease] = (
+  await getCollection("docs", ({ id }) => /^releases\/v\d+\.\d+\.\d+$/.test(id))
+)
+  .map(({ id }) => id.replace("releases/", ""))
+  .sort((a, b) => b.localeCompare(a, undefined, { numeric: true }));
+
+const community = [
+  {
+    label: "Discord",
+    href: "https://discord.gg/ctWt3du7aw",
+    icon: discordLogo,
+  },
+  { label: "Matrix", href: "https://matrix.ricochet.rs", icon: matrixLogo },
+  {
+    label: "Bluesky",
+    href: "https://bsky.app/profile/ricochet.rs",
+    icon: butterfly,
+  },
+  {
+    label: "GitHub",
+    href: "https://github.com/ricochet-rs/docs",
+    icon: githubLogo,
+  },
+];
+---
+
+<div class="docs-home not-content">
+  <div class="paths">
+    {paths.map(({ title, links }) => (
+      <section class="path">
+        <h2>{title}</h2>
+        <ul>
+          {links.map(([label, path]) => (
+            <li>
+              <a href={`/${version}/${path}/`}>
+                {label}
+                <span class="arrow" aria-hidden="true" set:html={arrowRight} />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+
+  <div class="strip">
+    <a class="card" href={`/releases/${latestRelease}/`}>
+      <span class="card-title">
+        Release notes
+        <span class="arrow" aria-hidden="true" set:html={arrowRight} />
+      </span>
+      <span class="card-meta">{latestRelease}</span>
+    </a>
+    <a class="card" href="https://try.ricochet.rs/api/docs">
+      <span class="card-title">
+        API reference
+        <span class="arrow" aria-hidden="true" set:html={arrowUpRight} />
+      </span>
+      <span class="card-meta">try.ricochet.rs/api/docs</span>
+    </a>
+    <section class="card">
+      <h2 class="card-title">Community</h2>
+      <ul class="community">
+        {community.map(({ label, href, icon }) => (
+          <li>
+            <a href={href}>
+              <span class="icon" aria-hidden="true" set:html={icon} />
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+</div>
+
+<style>
+  /* With 32px of column padding, the 24px outer padding lines the first column up with the hero text */
+  .paths,
+  .strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding-inline: 24px;
+  }
+
+  .paths {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .path {
+    padding: 48px 32px 56px;
+  }
+
+  .card {
+    padding: 40px 32px 32px;
+  }
+
+  .path + .path,
+  .card + .card {
+    border-inline-start: 1px solid var(--border);
+  }
+
+  h2 {
+    margin: 0;
+    color: var(--foreground);
+    font-weight: 600;
+  }
+
+  .path h2 {
+    margin-bottom: 32px;
+    font-size: 32px;
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .path ul {
+    border-top: 1px solid var(--border);
+  }
+
+  .path li {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .path a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 48px;
+    color: var(--foreground);
+    font-size: 16px;
+    text-decoration: none;
+  }
+
+  .arrow,
+  .icon {
+    display: flex;
+    flex-shrink: 0;
+    color: var(--muted-foreground);
+  }
+
+  .arrow {
+    width: 16px;
+    height: 16px;
+    transition: transform 0.15s ease-out;
+  }
+
+  .icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  .arrow :global(svg),
+  .icon :global(svg) {
+    width: 100%;
+    height: 100%;
+  }
+
+  a:hover .arrow {
+    transform: translateX(3px);
+  }
+
+  a.card {
+    display: block;
+    text-decoration: none;
+  }
+
+  .card-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    color: var(--foreground);
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .card-meta {
+    display: block;
+    margin-top: 12px;
+    color: var(--muted-foreground);
+    font-family: var(--font-mono);
+    font-size: 13px;
+  }
+
+  .community {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 16px;
+    margin-top: 12px;
+  }
+
+  .community a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--foreground);
+    font-size: 15px;
+    text-decoration: none;
+  }
+
+  .community a:hover .icon {
+    color: var(--foreground);
+  }
+
+  @container docs-home (max-width: 900px) {
+    .paths,
+    .strip {
+      grid-template-columns: minmax(0, 1fr);
+      padding-inline: 0;
+    }
+
+    .path,
+    .card {
+      padding-inline: 56px;
+    }
+
+    .path + .path,
+    .card + .card {
+      border-inline-start: 0;
+      border-top: 1px solid var(--border);
+    }
+  }
+
+  @container docs-home (max-width: 640px) {
+    .path {
+      padding: 32px 20px 40px;
+    }
+
+    .card {
+      padding: 32px 20px;
+    }
+
+    .path h2 {
+      font-size: 26px;
+    }
+  }
+</style>

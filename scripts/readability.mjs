@@ -39,6 +39,7 @@ const LIST_ITEM = /^\s*(?:[-*+]|\d+[.)])\s+/;
 const TABLE_ROW = /^\s*\|/;
 const TABLE_RULE = /^\s*\|[\s|:-]+\|\s*$/;
 const DASHES_ONLY = /^[\s—–-]*$/;
+const FRONTMATTER = /^---\n[\s\S]*?\n---\n/;
 
 function indentOf(line) {
   return line.match(/^\s*/)[0].length;
@@ -235,14 +236,20 @@ async function main() {
   const binary = await ensureBinary();
   const work = mkdtempSync(join(tmpdir(), "readability-"));
   try {
+    let scored = 0;
     for (const page of pages) {
+      const markdown = mdxToMarkdown(readFileSync(join(ROOT, page), "utf8"));
+      // Skip pages without prose, such as the docs home, because we get a NaN error from the CLI on a page with zero sentences
+      if (!markdown.replace(FRONTMATTER, "").trim()) {
+        console.log(`${page} skipped, no prose to score`);
+        continue;
+      }
       const target = join(work, page.replace(/\.mdx$/, ".md"));
       mkdirSync(dirname(target), { recursive: true });
-      writeFileSync(
-        target,
-        mdxToMarkdown(readFileSync(join(ROOT, page), "utf8")),
-      );
+      writeFileSync(target, markdown);
+      scored++;
     }
+    if (!scored) return;
 
     const run = Bun.spawnSync([
       binary,
@@ -265,7 +272,7 @@ async function main() {
       }
     }
     console.log(
-      `readability: ${pages.length - failures.length}/${pages.length} pages pass`,
+      `readability: ${scored - failures.length}/${scored} pages pass`,
     );
     if (failures.length) process.exitCode = 1;
   } finally {

@@ -1,15 +1,9 @@
 ---
 // PostHog loads only after a reader accepts, matching ricochet.rs and its privacy policy.
 const privacy = "https://ricochet.rs/legal/privacy";
-const { hasSidebar, toc } = Astro.locals.starlightRoute;
 ---
 
-<aside
-  id="consent-banner"
-  hidden
-  aria-labelledby="consent-heading"
-  class:list={{ "has-sidebar": hasSidebar, "has-toc": toc }}
->
+<aside id="consent-banner" hidden aria-labelledby="consent-heading">
   <div class="inner">
     <div class="copy">
       <h2 id="consent-heading">Cookies</h2>
@@ -43,25 +37,13 @@ const { hasSidebar, toc } = Astro.locals.starlightRoute;
   aside[hidden] {
     display: none;
   }
-  /* Line the banner up with the content column inside the page container */
-  @media (min-width: 64em) {
-    aside {
-      --frame-inset: calc(max(20px, (100vw - 1400px) / 2) + 1px);
-      inset-inline: var(--frame-inset);
-    }
-    .has-sidebar {
-      left: calc(var(--frame-inset) + var(--sl-sidebar-width) + 1px);
-    }
-  }
-  @media (min-width: 72rem) {
-    .has-toc {
-      right: calc(var(--frame-inset) + var(--sl-sidebar-width) + 1px);
-    }
-  }
+  /* Keep the text and buttons inside the 1400px page frame, while the banner spans the window */
   .inner {
     display: flex;
     flex-direction: column;
     gap: 16px;
+    max-width: 1400px;
+    margin-inline: auto;
     padding: 16px;
   }
   .copy {

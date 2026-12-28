@@ -1,0 +1,124 @@
+---
+import magnifyingGlass from "@phosphor-icons/core/regular/magnifying-glass.svg?raw";
+
+const { title, tagline } = Astro.locals.starlightRoute.entry.data.hero ?? {};
+---
+
+<div class="docs-hero">
+  <h1 id="_top">{title}</h1>
+  {tagline && <p class="lead">{tagline}</p>}
+  <button type="button" class="search" data-open-search>
+    <span class="icon" aria-hidden="true" set:html={magnifyingGlass} />
+    <span>Search the docs</span>
+    <kbd class="shortcut">Ctrl K</kbd>
+  </button>
+</div>
+
+<script is:inline>
+  if (/(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+    document.querySelectorAll(".docs-hero .shortcut").forEach((key) => {
+      key.textContent = "⌘K";
+    });
+  }
+</script>
+
+<style>
+  /* Drop the content panel padding and width cap, so the home page hairlines reach both edges of the main column */
+  :global(.content-panel:has(.docs-hero)) {
+    padding: 0;
+  }
+
+  /* Size the hero and `DocsHomeLinks` from the main column width, which the sidebar and viewport both change */
+  :global(.content-panel:has(.docs-hero) > .sl-container) {
+    max-width: none;
+    container: docs-home / inline-size;
+  }
+
+  :global(.content-panel:has(.docs-hero) > .sl-container > *) {
+    margin-top: 0;
+  }
+
+  /* Hide Starlight's content footer, because we turn off its edit link and pagination in the home page frontmatter */
+  :global(.content-panel:has(.docs-hero) footer) {
+    display: none;
+  }
+
+  .docs-hero {
+    padding: 80px 56px 64px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  h1 {
+    margin: 0;
+    color: var(--foreground);
+    font-size: clamp(44px, 8.5cqi, 100px);
+    font-weight: 600;
+    line-height: 0.98;
+    letter-spacing: -0.05em;
+  }
+
+  .lead {
+    margin: 28px 0 0;
+    color: var(--muted-foreground);
+    font-size: 22px;
+    line-height: 1.4;
+  }
+
+  .search {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    height: 56px;
+    margin-top: 32px;
+    padding: 0 12px 0 20px;
+    border: 1px solid var(--input);
+    background-color: var(--card);
+    color: var(--placeholder);
+    font: inherit;
+    font-size: 17px;
+    text-align: start;
+    cursor: pointer;
+  }
+
+  .search:hover {
+    border-color: var(--muted-foreground);
+  }
+
+  .icon {
+    display: flex;
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    color: var(--muted-foreground);
+  }
+
+  .icon :global(svg) {
+    width: 100%;
+    height: 100%;
+  }
+
+  .shortcut {
+    margin-inline-start: auto;
+    padding: 2px 6px;
+    border: 0;
+    background-color: var(--surface-strong);
+    color: var(--muted-foreground);
+    font-family: var(--font-mono);
+    font-size: 11px;
+  }
+
+  @container docs-home (max-width: 640px) {
+    .docs-hero {
+      padding: 48px 20px 40px;
+    }
+
+    .lead {
+      font-size: 18px;
+    }
+
+    .shortcut {
+      display: none;
+    }
+  }
+</style>

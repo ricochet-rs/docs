@@ -213,6 +213,8 @@ export default defineConfig({
         // Lay out the top bar, sidebar, content and footer in one bordered container
         PageFrame: "./src/components/PageFrame.astro",
         TwoColumnContent: "./src/components/TwoColumnContent.astro",
+        // Render the docs home hero with a large search field
+        Hero: "./src/components/Hero.astro",
       },
       // https://expressive-code.com/reference/configuration/
       expressiveCode: {

@@ -41,22 +41,22 @@ Do not use it for production purposes.
     ricochet login -S https://try.ricochet.rs
     ```
 
-4. Deploy a Shiny app
+4. Deploy a survey app
 
-    First, clone an example Shiny app and navigate to it:
+    First, clone the example survey app and navigate to it:
 
     {/* prettier-ignore */}
     <Tabs>
     <TabItem label="Mac / Linux">
     ```bash
-    git clone https://github.com/rstudio/shiny-examples.git /tmp/shiny-examples
-    cd /tmp/shiny-examples/050-kmeans-example/
+    git clone https://github.com/ricochet-rs/test-apps.git /tmp/test-apps
+    cd /tmp/test-apps/r/user-jwt-survey-htmxr/
     ```
     </TabItem>
     <TabItem label="Windows">
     ```bash
-    git clone https://github.com/rstudio/shiny-examples.git
-    cd shiny-examples/050-kmeans-example/
+    git clone https://github.com/ricochet-rs/test-apps.git
+    cd test-apps/r/user-jwt-survey-htmxr/
     ```
     </TabItem>
     </Tabs>
@@ -67,68 +67,15 @@ Do not use it for production purposes.
     ricochet deploy
     ```
 
-    You'll be prompted to create a `_ricochet.toml` file.
-    This file is required for deploying to ricochet and tracks your item's configuration.
-
-    Enter `yes`.
-
-5. Select the language
-
-    Choose **R** from the language options (R, Julia, or Python).
-
-    ```
-    ? Choose a language › R
-    ```
-
-6. Select the content type
-
-    Choose **Shiny** from the content type options.
-    You can type "sh" to filter the list.
-
-    ```
-    ? Choose content type › Shiny
-    ```
-
-7. Specify the entrypoint
-
-    The entrypoint is the file or folder that starts your app.
-    For this example, select **`app.R`**.
-
-    ```
-    ? Select Shiny app entrypoint › app.R
-    ```
-
-8. Give the item a name
-
-    Enter a display name for your app.
-    This name appears in the ricochet UI.
-    ```
-    ? Content item name › My First Shiny App
-    ```
-
-9. Set the item's visibility
-
-    Choose who can access your app:
-    - **Private**: Only you and specified users
-    - **Internal**: Only logged-in users
-    - **External**: Public-facing, no authentication
-
-    For this quickstart, select **External**.
-
-    ```
-    ? Item visibility › External
-    ```
-
-10. Deployment started!
+5. Deployment started!
 
     ```bash
-    📦 Deploying new Shiny content item
-
-    ✓ Deployment successful!
-
-    Links:
-    Deployment: https://try.ricochet.rs/deployments/01KE2F8DC4FGNZKGNR6NTW0BK6
-    App Overview: https://try.ricochet.rs/apps/01KE2F8DC0NPEMA6TSD4EA1MY4/overview
+    Survey (new app)
+      Path:       .
+      Type:       R (server.yml)
+      → Using the plumber2 engine, which must be in renv.lock
+      App:        https://try.ricochet.rs/apps/01KE2F8DC0NPEMA6TSD4EA1MY4/overview
+      Deployment: https://try.ricochet.rs/deployments/01KE2F8DC4FGNZKGNR6NTW0BK6
     ```
 
     Open the `Deployment` link above to watch your package environment restore!

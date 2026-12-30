@@ -308,10 +308,10 @@ With the systemd service, `RICOCHET_HOME` defaults to `/var/lib/ricochet/data`.
 See the [storage configuration](/dev/admin/configuration/0-overview/#storage) for details.
 
 After you install the package, you can also run `uv` and `juliaup` yourself from `/usr/local/bin`.
-If you already have either tool, the package keeps your version.
+Installing ricochet will not mask any existing installations of `uv` or `juliaup`.
 
 The service runs as root, so use `sudo` when you install Python or Julia versions for ricochet.
-Ricochet does not find versions that you install as another user.
+Note that ricochet does not find versions that you install as another user.
 On RHEL and AlmaLinux, `sudo` does not search `/usr/local/bin`, so type the full path, such as `sudo /usr/local/bin/uv`.
 
 <Aside type="note">

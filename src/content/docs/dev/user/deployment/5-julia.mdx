@@ -61,8 +61,10 @@ Ricochet supports only Julia versions that juliaup manages.
 Ricochet vendors `juliaup` at `$RICOCHET_HOME/vendor`.
 
 ```sh
-juliaup add <version>
+sudo juliaup add <version>
 ```
+
+On RHEL and AlmaLinux, use the [full path](/dev/admin/installation/1-host/#vendored-dependencies) to `juliaup`.
 
 When ricochet gets a deployment, it uses `juliaup` to find the installed Julia channels and uses the right version.
 

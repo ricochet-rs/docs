@@ -307,6 +307,13 @@ The `.deb` and `.rpm` packages bundle these tools, so ricochet manages language 
 With the systemd service, `RICOCHET_HOME` defaults to `/var/lib/ricochet/data`.
 See the [storage configuration](/dev/admin/configuration/0-overview/#storage) for details.
 
+After you install the package, you can also run `uv` and `juliaup` yourself from `/usr/local/bin`.
+Installing ricochet will not mask any existing installations of `uv` or `juliaup`.
+
+The service runs as root, so use `sudo` when you install Python or Julia versions for ricochet.
+Note that ricochet does not find versions that you install as another user.
+On RHEL and AlmaLinux, `sudo` does not search `/usr/local/bin`, so type the full path, such as `sudo /usr/local/bin/uv`.
+
 <Aside type="note">
 The standalone binary ships without vendored dependencies.
 Install `uv`, `juliaup`, and `renv` yourself if you use it.
@@ -318,7 +325,7 @@ For Python content, Ricochet finds the Python installs on the host.
 Install Python with [uv](https://docs.astral.sh/uv/) to manage multiple Python versions.
 
 ```sh
-uv python install <version>
+sudo uv python install <version>
 ```
 
 ### R
@@ -338,7 +345,7 @@ For Julia content, Ricochet uses `juliaup` to find installed Julia channels.
 Julia **must** be installed with [juliaup](https://github.com/JuliaLang/juliaup), since other installs are not supported.
 
 ```sh
-juliaup add <version>
+sudo juliaup add <version>
 ```
 
 ### Ansible
